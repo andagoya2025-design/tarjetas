@@ -89,7 +89,7 @@ ${d.firma ? `<footer class="f">${esc(d.firma)}</footer>` : ''}
 
   const sh = document.getElementById('sh');
   sh.addEventListener('click', async () => {
-    const u = location.href.startsWith('http') ? location.href.split('?')[0] : '';
+    const u = location.href.startsWith('http') ? location.href.replace(/([?&])(k|d)=[^&]*&?/g, '$1').replace(/[?&]$/, '') : '';
     const sp = sh.querySelector('span'), t0 = sp.textContent;
     try {
       if (navigator.share && u) { await navigator.share({ title: d.nombre || 'Tarjeta digital', text: d.rubro || '', url: u }); return; }

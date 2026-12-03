@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crea tu tarjeta digital · IASYN</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1f4b">
+<link rel="apple-touch-icon" href="../assets/icono-192.png"><meta name="apple-mobile-web-app-title" content="IASYN Tarjetas">
 <meta name="description" content="Diseña tu tarjeta digital gratis, mírala en vivo y cómprala solo si te gusta.">
 <script>
 /* ===== CONFIGURACION (cambia solo lo que esta entre comillas) ===== */
 const CONFIG = {
   whatsapp: "0986535080",
+  script: "https://script.google.com/macros/s/AKfycbyUnx0LfnjCrKE5ZJH-EY4_0lsUz__mHtYXLu8nA_-n249VPKFT8SEH6HFQ3inPbtSfHg/exec",
   comprar: "https://andagoya2025-design.github.io/iasynplataform/comprar.html?s=tarjeta-digital&o=",
   planes: [
     ["basica", "Básica", "$15", "Para tener tu tarjeta ya.", "", ["Tu logo, nombre y frase", "WhatsApp, llamar, redes y ubicación", "Código QR para imprimir", "Cualquiera de los 5 diseños"]],
@@ -41,6 +44,7 @@ button{font:inherit;cursor:pointer}
 .top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .top h1{font-size:clamp(24px,5.5vw,36px)}.top h1 b{color:#ff4d8d}
 .top p{margin:4px 0 0;color:#c9d3ec;font-size:15px}
+.rec{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700}
 .tabs{display:none;position:sticky;top:0;z-index:6;background:var(--blue);padding:0 14px 12px}
 .tabs div{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:14px;max-width:420px;margin:0 auto}
 .tabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;color:#fff;font-weight:700}
@@ -48,7 +52,8 @@ button{font:inherit;cursor:pointer}
 @media(max-width:899px){.tabs{display:block}}
 </style>
 <header class="top"><div class="in">
-  <div><h1>Diseña tu <b>tarjeta digital</b></h1><p>Gratis hasta que te guste. Pagas solo cuando decidas comprarla.</p></div>
+  <div><h1 id="tit">Diseña tu <b>tarjeta digital</b></h1><p id="sub">Gratis hasta que te guste. Pagas solo cuando decidas comprarla.</p></div>
+  <button class="rec" id="bRec" type="button">Ya tengo un diseño</button>
 </div></header>
 <nav class="tabs" aria-label="Vista"><div role="group">
   <button id="tE" aria-pressed="true">✎ Diseñar</button><button id="tV" aria-pressed="false">Ver mi tarjeta</button>
@@ -203,6 +208,12 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .fin a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;font-weight:700;text-decoration:none;text-align:center;padding:0 14px}
 .fin .wa{background:#1fa855;color:#fff}.fin .pay{background:var(--blue);color:#fff}
 .fin p{margin:0;font-size:14px;color:var(--soft)}
+.fin button.pay{border:0;min-height:52px;border-radius:16px;font-weight:700;font-size:16px;background:var(--blue);color:#fff}
+.fin button.pay:disabled{opacity:.6}
+.fin .err{color:#c81e3c;font-weight:600;min-height:0}.fin .err:empty{display:none}
+.okbox{background:#e9f8ef;border:1px solid #bfe8cf;color:#14532d;border-radius:16px;padding:14px 16px;font-size:16px}
+.okbox small{color:#2d6a45}
+.ayuda{display:block;text-align:center;margin-top:14px;color:var(--soft);font-weight:600;min-height:44px;line-height:44px}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#eef1f7;color:var(--ink);font-size:20px}
 </style>
 <div class="dock">
@@ -215,10 +226,28 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
   <h2>Elige tu plan</h2>
   <p>Toca un plan para ver qué incluye. Tu diseño queda tal como lo ves y pagas una sola vez.</p>
   <div class="plans" id="plans"></div>
-  <div class="fin">
-    <a class="wa" id="aWa" target="_blank" rel="noopener">1 · Enviar mi diseño por WhatsApp</a>
-    <a class="pay" id="aPay" target="_blank" rel="noopener">2 · Pagar y subir mi comprobante</a>
-    <p>Si subiste logo o fotos, envíalos también en el chat de WhatsApp. Te entregamos tu link y tu QR el mismo día.</p>
+  <div class="fin" id="paso1">
+    <label id="boxPin">Crea una clave de 4 números <small>con tu WhatsApp y esta clave vuelves a tu diseño desde cualquier teléfono</small><input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="off"></label>
+    <button class="pay" id="bGuardar" type="button">Guardar mi diseño y pagar</button>
+    <p class="err" id="err1" role="alert"></p>
+  </div>
+  <div class="fin" id="paso2" hidden>
+    <div class="okbox">✓ <b>Tu diseño quedó guardado</b><br><small>Código: <b id="okId"></b> · vuelve a él con tu WhatsApp y tu clave</small></div>
+    <a class="pay" id="aPay" target="_blank" rel="noopener">Pagar y subir mi comprobante →</a>
+    <p>Cuando confirmemos tu pago, tu tarjeta se publica y te llega su link y su QR por WhatsApp.</p>
+  </div>
+  <a class="ayuda" id="aWa" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>
+</div></dialog>
+
+<dialog id="dlgR"><div class="dl" style="position:relative">
+  <button class="x" id="cerrarR" aria-label="Cerrar">×</button>
+  <h2>Vuelve a tu diseño</h2>
+  <p>Escribe el WhatsApp de tu negocio y tu clave de 4 números.</p>
+  <div class="fin" style="margin-top:0">
+    <label>WhatsApp<input id="rCel" inputmode="tel" placeholder="0991234567"></label>
+    <label>Clave de 4 números<input id="rPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></label>
+    <button class="pay" id="bRecuperar" type="button">Abrir mi diseño</button>
+    <p class="err" id="err2" role="alert"></p>
   </div>
 </div></dialog>
 
@@ -278,6 +307,13 @@ try { D = Object.assign({}, VACIO, JSON.parse(localStorage.getItem(KEY)) || {});
 const q = new URLSearchParams(location.search);
 if (DIS.some(x => x[0] === q.get('d'))) D.diseno = q.get('d');
 let plan = 'pro';
+const GK = 'iasyn-crear-id';
+let G = {}; try { G = JSON.parse(localStorage.getItem(GK)) || {}; } catch (e) {}
+const pend = {};
+const api = (accion, datos, get) => get
+  ? fetch(CONFIG.script + '?' + new URLSearchParams(Object.assign({ accion }, datos))).then(r => r.json())
+  : fetch(CONFIG.script, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ accion }, datos)) }).then(r => r.json());
+const EDITAR = q.get('id') && q.get('k');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say = t => { const b = $('buy'), o = b.textContent; b.textContent = t; setTimeout(() => b.textContent = o, 1800); };
@@ -397,7 +433,7 @@ function imagen(input, W, H, campo) {
       const x = c.getContext('2d'), entero = campo === 'logo';
       const r = entero ? Math.min(W / img.width, H / img.height) * 0.9 : Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
       x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-      D[campo] = entero ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85);
+      D[campo] = entero ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85); pend[campo] = 1;
       if (entero) { const col = coloresDe(c); if (col) { [D.colorPrincipal, D.colorAcento] = col; LOGO = col; say('Colores tomados de tu logo'); } }
       URL.revokeObjectURL(img.src); pintar(); render();
     };
@@ -408,8 +444,8 @@ function imagen(input, W, H, campo) {
 imagen($('fLogo'), 256, 256, 'logo');
 imagen($('fPort'), 900, 450, 'portada');
 imagen($('fFondo'), 720, 1280, 'fondoFoto');
-$('xLogo').addEventListener('click', () => { D.logo = ''; $('fLogo').value = ''; pintar(); render(); });
-$('xPort').addEventListener('click', () => { D.portada = ''; $('fPort').value = ''; pintar(); render(); });
+$('xLogo').addEventListener('click', () => { D.logo = ''; pend.logo = 1; $('fLogo').value = ''; pintar(); render(); });
+$('xPort').addEventListener('click', () => { D.portada = ''; pend.portada = 1; $('fPort').value = ''; pintar(); render(); });
 
 const vista = v => { $('grid').dataset.v = v; $('tE').setAttribute('aria-pressed', v === 'E'); $('tV').setAttribute('aria-pressed', v === 'V'); window.scrollTo({ top: 0 }); };
 $('tE').addEventListener('click', () => vista('E'));
@@ -427,42 +463,94 @@ $('vFull').addEventListener('click', abrirFull);
 $('fEdit').addEventListener('click', cerrarFull);
 $('fBuy').addEventListener('click', () => { cerrarFull(); $('buy').click(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('full').classList.contains('on')) cerrarFull(); });
-$('reset').addEventListener('click', () => { D = Object.assign({}, VACIO, { servicios: [['', '']] }); $('fLogo').value = $('fPort').value = ''; pintar(); render(); });
+$('reset').addEventListener('click', () => { if (EDITAR) { location.reload(); return; } G = {}; try { localStorage.removeItem(GK); } catch (e) {} D = Object.assign({}, VACIO, { servicios: [['', '']] }); $('fLogo').value = $('fPort').value = ''; pintar(); render(); });
 
 function waNum(s) { let n = String(s).replace(/\D/g, ''); if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1); return n; }
-function estilo() {
-  return Object.keys(OPS).map(g => { const o = OPS[g].find(x => x[0] === (D[g] || '')); return D[g] ? o[1] : ''; }).filter(Boolean).join(', ');
+function paraGuardar() {
+  const t = datosTarjeta();
+  Object.assign(t, { nombre: D.nombre.trim(), rubro: D.rubro, whatsapp: D.whatsapp });
+  ['logo', 'portada', 'fondoFoto'].forEach(k => { if (String(t[k] || '').startsWith('data:')) t[k] = ''; });
+  return t;
 }
-function codigo() {
-  const o = {}; Object.keys(VACIO).forEach(k => { if (!['logo', 'portada', 'fondoFoto'].includes(k) && D[k] && D[k] !== VACIO[k]) o[k] = D[k]; });
-  o.diseno = D.diseno; o.colorPrincipal = D.colorPrincipal; o.colorAcento = D.colorAcento;
-  o.servicios = (D.servicios || []).filter(x => x[0] && x[0].trim());
-  return 'IASYN1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function imgEnvio(k) {
+  if (!pend[k]) return undefined;
+  const v = D[k] || ''; if (!v) return '';
+  if (!v.startsWith('data:')) return undefined;
+  const [h, b64] = v.split(','); return { tipo: h.slice(5, h.indexOf(';')), b64 };
+}
+function guardar(extra) {
+  const body = Object.assign({ datos: JSON.stringify(paraGuardar()), plan, logo: imgEnvio('logo'), portada: imgEnvio('portada'), fondo: imgEnvio('fondoFoto') }, extra || {});
+  if (G.id) Object.assign(body, { id: G.id, clave: G.clave });
+  return api('guardarTarjeta', body).then(r => {
+    if (r && r.ok) { G = { id: r.id, clave: r.clave }; Object.keys(pend).forEach(k => delete pend[k]); try { localStorage.setItem(GK, JSON.stringify(G)); } catch (e) {} }
+    return r;
+  });
 }
 function pintarPlanes() {
   $('plans').innerHTML = CONFIG.planes.map(([k, t, p, d, tag, inc]) => `<button type="button" class="plan" data-k="${k}" aria-pressed="${plan === k}">${tag ? `<span class="tag">${tag}</span>` : ''}<b>${t}</b><span class="pr">${p}</span><small>${d}</small>${inc ? `<ul>${inc.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</button>`).join('');
-  const pl = CONFIG.planes.find(x => x[0] === plan);
-  const dis = DIS.find(x => x[0] === D.diseno);
-  const S = (D.servicios || []).filter(x => x[0] && x[0].trim()).map(x => '• ' + x[0] + (x[1] ? ' – ' + x[1] : '')).join('\n');
-  const L = [
-    `Hola IASYN, quiero la tarjeta digital *${pl[1]} (${pl[2]})*.`, ' ',
-    `Diseño: ${dis[1]}`, `Colores: ${D.colorPrincipal} / ${D.colorAcento}`,
-    estilo() && `Estilo: ${estilo()}`,
-    `Nombre: ${D.nombre || '-'}`, `Rubro: ${D.rubro || '-'}`, D.frase && `Frase: ${D.frase}`,
-    `WhatsApp: ${D.whatsapp || '-'}`, D.instagram && `Instagram: @${D.instagram.replace(/^@/, '')}`, D.tiktok && `TikTok: @${D.tiktok.replace(/^@/, '')}`,
-    D.facebook && `Facebook: ${D.facebook}`, D.correo && `Correo: ${D.correo}`, D.web && `Web: ${D.web}`,
-    D.direccion && `Dirección: ${D.direccion}`, D.mapa && `GPS: https://maps.google.com/?q=${D.mapa}`, D.horario && `Horario: ${D.horario}`, S && `Servicios:\n${S}`,
-    (D.logo || D.portada || D.fondoFoto) && ' ', (D.logo || D.portada || D.fondoFoto) && 'Te envío mi logo/fotos aquí en el chat.',
-    ' ', 'Código de diseño (para IASYN):', codigo()
-  ].filter(x => typeof x === 'string' && x !== '').map(x => x === ' ' ? '' : x).join('\n');
-  $('aWa').href = `https://wa.me/${waNum(CONFIG.whatsapp)}?text=${encodeURIComponent(L.replace(/\n{3,}/g, '\n\n'))}`;
-  $('aPay').href = CONFIG.comprar + plan;
+  $('boxPin').hidden = !!G.id;
+  $('aWa').href = `https://wa.me/${waNum(CONFIG.whatsapp)}?text=${encodeURIComponent('Hola IASYN, tengo una duda sobre mi tarjeta digital' + (G.id ? ' (' + G.id + ')' : '') + '.')}`;
+  if (G.id) $('aPay').href = CONFIG.comprar + plan + '&t=' + encodeURIComponent(G.id);
 }
 $('plans').addEventListener('click', e => { const b = e.target.closest('.plan'); if (!b) return; plan = b.dataset.k; pintarPlanes(); });
+$('bGuardar').addEventListener('click', () => {
+  const b = $('bGuardar'), pin = $('pin').value.trim();
+  $('err1').textContent = '';
+  if (!G.id && !/^\d{4}$/.test(pin)) { $('err1').textContent = 'Escribe una clave de 4 números.'; $('pin').focus(); return; }
+  b.disabled = true; b.textContent = 'Guardando tu diseño…';
+  guardar({ pin }).then(r => {
+    b.disabled = false; b.textContent = 'Guardar mi diseño y pagar';
+    if (!r.ok && /no reconocida/i.test(r.mensaje || '')) {
+      /* El sistema todavía no tiene la versión 1.4.0: se puede pagar igual y avisar por WhatsApp */
+      $('okId').textContent = 'envíanos tu diseño por WhatsApp'; $('paso1').hidden = true; $('paso2').hidden = false;
+      $('aPay').href = CONFIG.comprar + plan; return;
+    }
+    if (!r.ok) { $('err1').textContent = r.mensaje || 'No pudimos guardar. Inténtalo otra vez.'; return; }
+    $('okId').textContent = G.id; $('paso1').hidden = true; $('paso2').hidden = false; pintarPlanes();
+  }).catch(() => { b.disabled = false; b.textContent = 'Guardar mi diseño y pagar'; $('err1').textContent = 'Sin conexión. Revisa tu internet e inténtalo otra vez.'; });
+});
 $('buy').addEventListener('click', () => {
   if (!D.nombre.trim() || waNum(D.whatsapp).length < 11) { vista('E'); fm.elements[D.nombre.trim() ? 'whatsapp' : 'nombre'].focus(); say('Falta tu nombre o WhatsApp'); return; }
+  if (EDITAR) {
+    const b = $('buy'); b.disabled = true; b.textContent = 'Guardando…';
+    guardar().then(r => { b.disabled = false; b.textContent = 'Guardar cambios'; say(r.ok ? '✓ Cambios guardados' : (r.mensaje || 'No se pudo guardar')); if (!r.ok) alertar(r.mensaje); })
+      .catch(() => { b.disabled = false; b.textContent = 'Guardar cambios'; say('Sin conexión'); });
+    return;
+  }
+  $('paso1').hidden = false; $('paso2').hidden = true; $('err1').textContent = '';
   pintarPlanes(); $('dlg').showModal();
 });
+function alertar(m) { if (m) { $('sub').textContent = m; window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+function cargar(r) {
+  const d = r.datos || {};
+  D = Object.assign({}, VACIO, d, { redesIconos: d.redesIconos ? 'si' : '', servicios: (d.servicios && d.servicios.length) ? d.servicios : [['', '']] });
+  ['logo', 'portada', 'fondoFoto'].forEach(k => { D[k] = d[k] || ''; });
+  G = { id: r.id, clave: r.clave || q.get('k') }; try { localStorage.setItem(GK, JSON.stringify(G)); } catch (e) {}
+  if (r.plan) plan = r.plan;
+  pintar(); render();
+}
+$('bRec').addEventListener('click', () => { $('err2').textContent = ''; $('dlgR').showModal(); });
+$('cerrarR').addEventListener('click', () => $('dlgR').close());
+$('bRecuperar').addEventListener('click', () => {
+  const b = $('bRecuperar'); b.disabled = true; $('err2').textContent = '';
+  api('recuperarTarjeta', { celular: $('rCel').value, pin: $('rPin').value.trim() }).then(r => {
+    b.disabled = false;
+    if (!r.ok) { $('err2').textContent = r.mensaje; return; }
+    cargar(r); $('dlgR').close(); say('✓ Tu diseño está de vuelta');
+  }).catch(() => { b.disabled = false; $('err2').textContent = 'Sin conexión. Inténtalo otra vez.'; });
+});
+if (EDITAR) {
+  document.title = 'Mi Tarjeta · IASYN';
+  $('tit').innerHTML = 'Mi <b>Tarjeta</b>'; $('sub').textContent = 'Cargando tu tarjeta…'; $('bRec').hidden = true;
+  $('buy').textContent = 'Guardar cambios'; $('reset').textContent = 'Deshacer';
+  api('tarjeta', { id: q.get('id'), k: q.get('k') }, true).then(r => {
+    if (!r.ok) { $('sub').textContent = r.mensaje || 'No encontramos tu tarjeta.'; return; }
+    cargar(r);
+    $('sub').innerHTML = r.estado === 'Publicada'
+      ? `Tu tarjeta está en línea: <a style="color:#fff;font-weight:700" target="_blank" rel="noopener" href="../t/?id=${encodeURIComponent(r.id)}">ver mi tarjeta →</a>`
+      : 'Estado: ' + esc(r.estado);
+  }).catch(() => { $('sub').textContent = 'Sin conexión. Recarga la página.'; });
+}
 $('cerrar').addEventListener('click', () => $('dlg').close());
 
 pintar(); render();

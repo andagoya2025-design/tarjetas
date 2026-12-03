@@ -8,6 +8,8 @@ Página pública: https://andagoya2025-design.github.io/tarjetas/
 tarjetas/
 ├── index.html        → Portada pública de venta (planes y precios). Debe quedarse afuera.
 ├── generador/        → Centro de control: llenas datos y copias la tarjeta. No compartir.
+├── t/                → Tarjeta publicada desde el sistema: t/?id=SLUG (lee la hoja Tarjetas vía script; instalable con el logo del negocio).
+├── editar/           → App «Mi Tarjeta» (Elite): recuerda el enlace privado ?id&k y abre el editor.
 ├── crear/            → PÚBLICO: el cliente diseña su tarjeta en vivo, elige plan, envía su diseño por WhatsApp y paga en la plataforma.
 ├── disenos/          → Vitrina de los 5 diseños (ejecutiva, elegante, minimal, portada, vibrante).
 ├── assets/           → tarjeta.css + tarjeta.js: el diseño común de TODAS las tarjetas. Cambiar aquí cambia todas.
