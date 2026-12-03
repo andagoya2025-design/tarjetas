@@ -8,7 +8,9 @@ Página pública: https://andagoya2025-design.github.io/tarjetas/
 tarjetas/
 ├── index.html        → Portada pública de venta (planes y precios). Debe quedarse afuera.
 ├── generador/        → Centro de control: llenas datos y copias la tarjeta. No compartir.
-├── plantilla/        → Tarjeta de ejemplo / plantilla maestra (bloque DATOS arriba).
+├── disenos/          → Vitrina de los 5 diseños (ejecutiva, elegante, minimal, portada, vibrante).
+├── assets/           → tarjeta.css + tarjeta.js: el diseño común de TODAS las tarjetas. Cambiar aquí cambia todas.
+├── plantilla/        → Tarjeta de ejemplo / plantilla maestra (bloque DATOS arriba, campo diseno).
 └── clientes/
     ├── sonrisa/index.html
     ├── panaderia-lucy/index.html

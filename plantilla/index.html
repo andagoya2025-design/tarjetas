@@ -9,12 +9,15 @@
    DATOS DEL CLIENTE  -  CAMBIA SOLO LO QUE ESTA ENTRE COMILLAS " "
    Si un dato no se usa, dejalo vacio asi: ""
    ===================================================================== */
-const DATOS = {
+window.DATOS = {
+  diseno:    "ejecutiva",   // ejecutiva | elegante | minimal | portada | vibrante
+
   nombre:    "Estudio Dental Sonrisa",
   iniciales: "SD",
   rubro:     "Odontología general y estética",
   frase:     "Atención con calma, sin dolor y con precios claros.",
   logo:      "",            // ej: "logo.jpg"  (sube la imagen a la MISMA carpeta)
+  portada:   "",            // foto grande del diseno "portada", ej: "portada.jpg"
 
   colorPrincipal: "#0f4c81",
   colorAcento:    "#14b8a6",
@@ -27,6 +30,7 @@ const DATOS = {
   facebook:  "",
   web:       "",
   direccion: "Av. 9 de Octubre, Guayaquil",
+  horario:   "Lunes a viernes 9:00 a 18:00\nSábados 9:00 a 13:00",
 
   // Un servicio por linea:  ["Nombre", "Descripcion corta"],
   servicios: [
@@ -36,126 +40,16 @@ const DATOS = {
     ["Extracciones",     ""],
   ],
 
+  galeria: [],               // Elite: ["foto1.jpg", "foto2.jpg"]
+
   firma: "Hecha por IASYN",
 };
 /* ===================== NO TOCAR DESDE AQUI ABAJO ===================== */
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--c1:#0b1f4b;--c2:#e0115f;--on:#fff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f1f3f8;color:#151a2d;font:16px/1.5 "Red Hat Text",system-ui,sans-serif}
-.w{max-width:440px;margin:0 auto;padding:14px 14px 28px}
-.h{position:relative;overflow:hidden;border-radius:26px;background:var(--c1);color:#fff;padding:26px 22px 22px;box-shadow:0 18px 40px -20px var(--c1)}
-.h::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:34px solid rgba(255,255,255,.08)}
-.h::before{content:"";position:absolute;right:30px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--c2)}
-.lg{width:88px;height:88px;border-radius:24px;background:#fff;color:var(--c1);display:grid;place-items:center;font:900 30px "Red Hat Display",sans-serif;overflow:hidden;margin-bottom:16px}
-.lg img{width:100%;height:100%;object-fit:cover}
-h1{font:900 clamp(28px,8vw,36px)/1.05 "Red Hat Display",sans-serif;margin:0}
-.r{opacity:.82;margin-top:4px}
-.t{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
-.a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.b{display:flex;gap:10px;align-items:center;min-height:56px;padding:12px;border-radius:16px;background:#fff;border:1px solid #e1e5ef;color:inherit;text-decoration:none;font-weight:600}
-.b svg{width:22px;height:22px;flex:none;color:var(--c1)}
-.b small{display:block;font-weight:400;color:#5b6378;font-size:13px;overflow-wrap:anywhere}
-.b.main{grid-column:1/-1;background:var(--c2);border-color:var(--c2);color:var(--on);justify-content:center;font-size:17px}
-.b.main svg,.b.main small{color:var(--on)}
-.x{background:#fff;border:1px solid #e1e5ef;border-radius:22px;padding:18px;margin-top:14px}
-h2{font:700 20px "Red Hat Display",sans-serif;margin:0 0 10px}
-.s{display:flex;gap:10px;padding:10px 0;border-top:1px solid #eef0f5;text-decoration:none;color:inherit}
-.s:first-of-type{border:0}
-.s svg{width:20px;height:20px;flex:none;color:var(--c2);margin-top:2px}
-.s small{display:block;color:#5b6378;font-size:14px}
-.q{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
-#qr svg{width:120px;height:120px;display:block}
-.q p{margin:0;color:#5b6378;font-size:14px}
-.v{margin-top:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #d6dbe8;background:#fff;font:600 15px "Red Hat Text",sans-serif;cursor:pointer;color:inherit}
-.f{text-align:center;color:#7a8296;font-size:13px;margin-top:18px}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="https://andagoya2025-design.github.io/tarjetas/assets/tarjeta.css">
 </head>
 <body>
-<main class="w">
-  <section class="h">
-    <div class="lg" id="logo"></div>
-    <h1 id="nombre"></h1>
-    <div class="r" id="rubro"></div>
-    <p class="t" id="frase"></p>
-  </section>
-  <nav class="a" id="botones"></nav>
-  <section class="x" id="boxServ"><h2>Servicios</h2><div id="servicios"></div></section>
-  <section class="x q" id="boxQr">
-    <div id="qr"></div>
-    <div><h2>Escanea y escríbeme</h2><p>Abre WhatsApp directo.</p><button class="v" id="guardar">Guardar contacto</button></div>
-  </section>
-  <div class="f" id="firma"></div>
-</main>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>
-{
-const d = DATOS, $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const lum = h => { const n = parseInt(String(h).slice(1), 16) || 0; const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
-const user = s => String(s).trim().replace(/^@/, '').replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '');
-let n = String(d.whatsapp || '').replace(/\D/g, '');
-if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1);
-const wa = t => `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
-
-const root = document.documentElement.style;
-root.setProperty('--c1', d.colorPrincipal || '#0b1f4b');
-root.setProperty('--c2', d.colorAcento || '#e0115f');
-root.setProperty('--on', lum(d.colorAcento || '#e0115f') > .45 ? '#111' : '#fff');
-document.title = d.nombre || 'Tarjeta digital';
-const mt = document.createElement('meta'); mt.name = 'theme-color'; mt.content = d.colorPrincipal; document.head.appendChild(mt);
-
-$('logo').innerHTML = d.logo ? `<img src="${esc(d.logo)}" alt="">` : esc(d.iniciales || String(d.nombre || '?').slice(0, 2).toUpperCase());
-$('nombre').textContent = d.nombre || '';
-$('rubro').textContent = d.rubro || ''; $('rubro').hidden = !d.rubro;
-$('frase').textContent = d.frase || ''; $('frase').hidden = !d.frase;
-$('firma').textContent = d.firma || '';
-
-const I = {
-  wa:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-1.3.7-3.2.2-5.1-1.7s-2.4-3.8-1.7-5.1Z"/>',
-  tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-  ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
-  tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.3 4.3 5 4.5"/>',
-  fb:'<path d="M14 21v-8h3l.5-3.5H14V7.8c0-1 .3-1.8 1.8-1.8h1.8V3a24 24 0 0 0-2.7-.1C12.2 2.9 10.5 4.5 10.5 7.4v2.1H7.5V13h3v8"/>',
-  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-  map:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
-};
-const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-
-const B = [];
-if (n) B.push(['main','wa','Escríbeme por WhatsApp', d.whatsapp, wa(d.mensaje || 'Hola, vi tu tarjeta digital')]);
-if (n) B.push(['','tel','Llamar', d.whatsapp, 'tel:+' + n]);
-if (d.correo) B.push(['','mail','Correo', d.correo, 'mailto:' + d.correo]);
-if (d.instagram) B.push(['','ig','Instagram', '@' + user(d.instagram), 'https://instagram.com/' + user(d.instagram)]);
-if (d.tiktok) B.push(['','tt','TikTok', '@' + user(d.tiktok), 'https://www.tiktok.com/@' + user(d.tiktok)]);
-if (d.facebook) B.push(['','fb','Facebook', user(d.facebook), 'https://facebook.com/' + user(d.facebook)]);
-if (d.web) { const u = /^https?:/.test(d.web) ? d.web : 'https://' + d.web; B.push(['','web','Sitio web', u.replace(/^https?:\/\//, ''), u]); }
-if (d.direccion) B.push(['','map','Ubicación', d.direccion, 'https://maps.google.com/?q=' + encodeURIComponent(d.direccion)]);
-$('botones').innerHTML = B.map(([c,k,t,s,h]) => `<a class="b ${c}" href="${esc(h)}" target="_blank" rel="noopener">${ic(k)}<span>${esc(t)}<small>${esc(s)}</small></span></a>`).join('');
-
-const S = (d.servicios || []).filter(x => x && x[0]);
-$('boxServ').hidden = !S.length;
-$('servicios').innerHTML = S.map(([t, s]) => `<a class="s" href="${n ? esc(wa('Hola, quiero información sobre ' + t)) : '#'}" target="_blank" rel="noopener">${ic('ok')}<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></a>`).join('');
-
-$('boxQr').hidden = !n;
-try { const q = qrcode(0, 'M'); q.addData(wa(d.mensaje || 'Hola')); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-catch (e) { $('qr').hidden = true; }
-
-$('guardar').addEventListener('click', () => {
-  const cl = v => String(v || '').replace(/[\n\r]/g, ' ');
-  const v = ['BEGIN:VCARD','VERSION:3.0','FN:' + cl(d.nombre),'TITLE:' + cl(d.rubro), n && 'TEL;TYPE=CELL:+' + n, d.correo && 'EMAIL:' + cl(d.correo), d.web && 'URL:' + cl(d.web),'END:VCARD'].filter(Boolean).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
-  a.download = (d.nombre || 'contacto').replace(/\s+/g, '_') + '.vcf';
-  document.body.appendChild(a); a.click(); a.remove();
-});
-}
-</script>
+<script src="https://andagoya2025-design.github.io/tarjetas/assets/tarjeta.js"></script>
 </body>
 </html>
