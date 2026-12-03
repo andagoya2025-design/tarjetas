@@ -92,6 +92,8 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .op{padding:12px 0;border-top:1px solid #edf0f6}.op:first-of-type{border:0;padding-top:0}
 .op>b{display:block;font-size:14px;margin-bottom:8px}
+.tel{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px}
+.tel select{font:15px "Red Hat Text",sans-serif;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:#f7f8fb;color:var(--ink);min-height:46px;width:100%}
 .sv{display:grid;gap:8px}
 .sv .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px}
 .sv .row button{border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--soft);font-size:20px}
@@ -138,7 +140,8 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
   </section>
 
   <section class="paso"><h2><i>5</i>Cómo te contactan</h2><div class="f">
-    <label>WhatsApp<input name="whatsapp" inputmode="tel" placeholder="0991234567"></label>
+    <label class="w">WhatsApp de tu negocio <small>elige tu país y escribe tu número</small>
+      <span class="tel"><select name="pais" aria-label="País"><option value="593">🇪🇨 Ecuador +593</option><option value="1">🇺🇸 EE. UU. / Canadá +1</option><option value="57">🇨🇴 Colombia +57</option><option value="51">🇵🇪 Perú +51</option><option value="34">🇪🇸 España +34</option><option value="52">🇲🇽 México +52</option><option value="56">🇨🇱 Chile +56</option><option value="54">🇦🇷 Argentina +54</option><option value="58">🇻🇪 Venezuela +58</option><option value="591">🇧🇴 Bolivia +591</option><option value="595">🇵🇾 Paraguay +595</option><option value="598">🇺🇾 Uruguay +598</option><option value="507">🇵🇦 Panamá +507</option><option value="506">🇨🇷 Costa Rica +506</option><option value="502">🇬🇹 Guatemala +502</option><option value="503">🇸🇻 El Salvador +503</option><option value="504">🇭🇳 Honduras +504</option><option value="505">🇳🇮 Nicaragua +505</option><option value="53">🇨🇺 Cuba +53</option><option value="1809">🇩🇴 Rep. Dominicana +1</option><option value="55">🇧🇷 Brasil +55</option><option value="39">🇮🇹 Italia +39</option><option value="44">🇬🇧 Reino Unido +44</option><option value="49">🇩🇪 Alemania +49</option><option value="33">🇫🇷 Francia +33</option></select><input name="whatsapp" inputmode="tel" placeholder="0991234567"></span></label>
     <label>Instagram <small>sin @</small><input name="instagram" placeholder="tunegocio"></label>
     <label>TikTok <small>sin @</small><input name="tiktok"></label>
     <label>Facebook<input name="facebook"></label>
@@ -213,6 +216,7 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .fin .err{color:#c81e3c;font-weight:600;min-height:0}.fin .err:empty{display:none}
 .okbox{background:#e9f8ef;border:1px solid #bfe8cf;color:#14532d;border-radius:16px;padding:14px 16px;font-size:16px}
 .okbox small{color:#2d6a45}
+.ayuda.waok{background:#1fa855;color:#fff;border-radius:16px;min-height:52px;line-height:52px}
 .ayuda{display:block;text-align:center;margin-top:14px;color:var(--soft);font-weight:600;min-height:44px;line-height:44px}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#eef1f7;color:var(--ink);font-size:20px}
 </style>
@@ -227,14 +231,14 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
   <p>Toca un plan para ver qué incluye. Tu diseño queda tal como lo ves y pagas una sola vez.</p>
   <div class="plans" id="plans"></div>
   <div class="fin" id="paso1">
-    <label id="boxPin">Crea una clave de 4 números <small>con tu WhatsApp y esta clave vuelves a tu diseño desde cualquier teléfono</small><input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="off"></label>
+    <label id="boxPin">Crea una clave de 4 números <small>con tu WhatsApp y esta clave vuelves a tu diseño desde cualquier teléfono</small><input id="pin" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="off"></label>
     <button class="pay" id="bGuardar" type="button">Guardar mi diseño y pagar</button>
     <p class="err" id="err1" role="alert"></p>
   </div>
   <div class="fin" id="paso2" hidden>
     <div class="okbox">✓ <b>Tu diseño quedó guardado</b><br><small>Código: <b id="okId"></b> · vuelve a él con tu WhatsApp y tu clave</small></div>
     <a class="pay" id="aPay" target="_blank" rel="noopener">Pagar y subir mi comprobante →</a>
-    <p>Cuando confirmemos tu pago, tu tarjeta se publica y te llega su link y su QR por WhatsApp.</p>
+    <p>Te llevamos a la página de pago… Cuando confirmemos tu pago, tu tarjeta se publica y te llega su link y su QR por WhatsApp.</p>
   </div>
   <a class="ayuda" id="aWa" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>
 </div></dialog>
@@ -244,7 +248,7 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
   <h2>Vuelve a tu diseño</h2>
   <p>Escribe el WhatsApp de tu negocio y tu clave de 4 números.</p>
   <div class="fin" style="margin-top:0">
-    <label>WhatsApp<input id="rCel" inputmode="tel" placeholder="0991234567"></label>
+    <label>WhatsApp<span class="tel"><select id="rPais" aria-label="País"><option value="593">🇪🇨 Ecuador +593</option><option value="1">🇺🇸 EE. UU. / Canadá +1</option><option value="57">🇨🇴 Colombia +57</option><option value="51">🇵🇪 Perú +51</option><option value="34">🇪🇸 España +34</option><option value="52">🇲🇽 México +52</option><option value="56">🇨🇱 Chile +56</option><option value="54">🇦🇷 Argentina +54</option><option value="58">🇻🇪 Venezuela +58</option><option value="591">🇧🇴 Bolivia +591</option><option value="595">🇵🇾 Paraguay +595</option><option value="598">🇺🇾 Uruguay +598</option><option value="507">🇵🇦 Panamá +507</option><option value="506">🇨🇷 Costa Rica +506</option><option value="502">🇬🇹 Guatemala +502</option><option value="503">🇸🇻 El Salvador +503</option><option value="504">🇭🇳 Honduras +504</option><option value="505">🇳🇮 Nicaragua +505</option><option value="53">🇨🇺 Cuba +53</option><option value="1809">🇩🇴 Rep. Dominicana +1</option><option value="55">🇧🇷 Brasil +55</option><option value="39">🇮🇹 Italia +39</option><option value="44">🇬🇧 Reino Unido +44</option><option value="49">🇩🇪 Alemania +49</option><option value="33">🇫🇷 Francia +33</option></select><input id="rCel" inputmode="tel" placeholder="0991234567"></span></label>
     <label>Clave de 4 números<input id="rPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></label>
     <button class="pay" id="bRecuperar" type="button">Abrir mi diseño</button>
     <p class="err" id="err2" role="alert"></p>
@@ -301,7 +305,7 @@ const FRASES = ['Atención rápida y de confianza', 'Calidad que se nota', 'Te a
 const EJ = { nombre:'Tu negocio aquí', rubro:'Lo que haces, en una línea', frase:'', whatsapp:'0991234567' };
 const VACIO = { diseno:'ejecutiva', nombre:'', rubro:'', frase:'', logo:'', portada:'', colorPrincipal:'#0f4c81', colorAcento:'#14b8a6',
   whatsapp:'', instagram:'', tiktok:'', facebook:'', correo:'', web:'', direccion:'', horario:'', servicios:[['','']],
-  mapa:'', fuente:'', botones:'', estiloBoton:'', fondo:'', fondoColor:'#f1f3f8', fondoFoto:'', redesIconos:'' };
+  pais:'593', mapa:'', fuente:'', botones:'', estiloBoton:'', fondo:'', fondoColor:'#f1f3f8', fondoFoto:'', redesIconos:'' };
 let D;
 try { D = Object.assign({}, VACIO, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { D = Object.assign({}, VACIO); }
 const q = new URLSearchParams(location.search);
@@ -321,7 +325,7 @@ const say = t => { const b = $('buy'), o = b.textContent; b.textContent = t; set
 function datosTarjeta() {
   const s = (D.servicios || []).filter(x => x[0] && x[0].trim());
   return Object.assign({}, D, {
-    nombre: D.nombre || EJ.nombre, rubro: D.rubro || EJ.rubro, whatsapp: D.whatsapp || EJ.whatsapp,
+    nombre: D.nombre || EJ.nombre, rubro: D.rubro || EJ.rubro, whatsapp: D.whatsapp ? bonito(intl(D.whatsapp, D.pais), D.pais) : EJ.whatsapp,
     iniciales: '', mensaje: 'Hola, vi tu tarjeta digital', servicios: s, galeria: [], firma: 'Hecha por IASYN',
     redesIconos: D.redesIconos === 'si'
   });
@@ -465,10 +469,29 @@ $('fBuy').addEventListener('click', () => { cerrarFull(); $('buy').click(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('full').classList.contains('on')) cerrarFull(); });
 $('reset').addEventListener('click', () => { if (EDITAR) { location.reload(); return; } G = {}; try { localStorage.removeItem(GK); } catch (e) {} D = Object.assign({}, VACIO, { servicios: [['', '']] }); $('fLogo').value = $('fPort').value = ''; pintar(); render(); });
 
+/* Número internacional (solo dígitos, con código de país). Ecuador: 0991234567 → 593991234567 */
+function intl(num, pais) {
+  let n = String(num || '').replace(/\D/g, ''); pais = String(pais || '593').replace(/\D/g, '');
+  if (String(num || '').trim().startsWith('+')) return n;
+  if (pais === '1809') pais = '1';
+  if (n.startsWith('00')) return n.slice(2);
+  if (n.startsWith(pais) && n.length >= pais.length + 7) return n;
+  if (n.startsWith('0')) n = n.replace(/^0+/, '');
+  return pais + n;
+}
+function celOk(num, pais) { const n = intl(num, pais); if (n.startsWith('593')) return /^5939\d{8}$/.test(n); return n.length >= 9 && n.length <= 15; }
+function bonito(n, p) { p = String(p || '593') === '1809' ? '1' : String(p || '593'); return n.startsWith(p) ? '+' + p + ' ' + n.slice(p.length) : '+' + n; }
+function resumenWa() {
+  const pl = CONFIG.planes.find(x => x[0] === plan) || CONFIG.planes[1], dis = DIS.find(x => x[0] === D.diseno) || DIS[0];
+  const S = (D.servicios || []).filter(x => x[0] && x[0].trim()).map(x => '• ' + x[0] + (x[1] ? ' – ' + x[1] : '')).join('\n');
+  return [`Hola IASYN, quiero la tarjeta digital *${pl[1]} (${pl[2]})*.`, '', `Diseño: ${dis[1]}`, `Nombre: ${D.nombre}`, D.rubro && `Rubro: ${D.rubro}`,
+    `WhatsApp: ${bonito(intl(D.whatsapp, D.pais), D.pais)}`, D.instagram && `Instagram: @${String(D.instagram).replace(/^@/, '')}`, D.direccion && `Dirección: ${D.direccion}`,
+    D.horario && `Horario: ${D.horario}`, S && `Servicios:\n${S}`, (D.logo || D.portada) && '\nTe envío mi logo aquí en el chat.'].filter(x => typeof x === 'string').join('\n');
+}
 function waNum(s) { let n = String(s).replace(/\D/g, ''); if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1); return n; }
 function paraGuardar() {
   const t = datosTarjeta();
-  Object.assign(t, { nombre: D.nombre.trim(), rubro: D.rubro, whatsapp: D.whatsapp });
+  Object.assign(t, { nombre: D.nombre.trim(), rubro: D.rubro, whatsapp: bonito(intl(D.whatsapp, D.pais), D.pais) });
   ['logo', 'portada', 'fondoFoto'].forEach(k => { if (String(t[k] || '').startsWith('data:')) t[k] = ''; });
   return t;
 }
@@ -493,24 +516,41 @@ function pintarPlanes() {
   if (G.id) $('aPay').href = CONFIG.comprar + plan + '&t=' + encodeURIComponent(G.id);
 }
 $('plans').addEventListener('click', e => { const b = e.target.closest('.plan'); if (!b) return; plan = b.dataset.k; pintarPlanes(); });
+function errorEn(id, m) { const e = $(id); e.textContent = m; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function irAPagar(conDiseno) {
+  const url = CONFIG.comprar + plan + (conDiseno && G.id ? '&t=' + encodeURIComponent(G.id) : '');
+  $('aPay').href = url; $('aPay').removeAttribute('target');
+  $('paso1').hidden = true; $('paso2').hidden = false;
+  if (conDiseno) { $('okId').textContent = G.id; setTimeout(() => { location.href = url; }, 900); }
+}
+function sinSistema() {
+  /* No se pudo guardar en el sistema: no se pierde la venta. Envía su diseño por WhatsApp y paga igual. */
+  document.querySelector('#paso2 .okbox').innerHTML = '<b>¡Casi listo!</b><br><small>1) Envíanos tu diseño por WhatsApp con el botón verde. 2) Paga y sube tu comprobante.</small>';
+  $('aWa').href = `https://wa.me/${waNum(CONFIG.whatsapp)}?text=${encodeURIComponent(resumenWa())}`;
+  $('aWa').textContent = '1 · Enviar mi diseño por WhatsApp'; $('aWa').classList.add('waok');
+  $('aPay').textContent = '2 · Pagar y subir mi comprobante →';
+  irAPagar(false);
+}
 $('bGuardar').addEventListener('click', () => {
-  const b = $('bGuardar'), pin = $('pin').value.trim();
+  const b = $('bGuardar'), pin = $('pin').value.replace(/\D/g, '');
   $('err1').textContent = '';
-  if (!G.id && !/^\d{4}$/.test(pin)) { $('err1').textContent = 'Escribe una clave de 4 números.'; $('pin').focus(); return; }
+  if (!G.id && !/^\d{4}$/.test(pin)) { errorEn('err1', 'Escribe una clave de 4 números (la usarás para volver a tu diseño).'); $('pin').focus(); return; }
   b.disabled = true; b.textContent = 'Guardando tu diseño…';
+  const fin = () => { b.disabled = false; b.textContent = 'Guardar mi diseño y pagar'; };
   guardar({ pin }).then(r => {
-    b.disabled = false; b.textContent = 'Guardar mi diseño y pagar';
-    if (!r.ok && /no reconocida/i.test(r.mensaje || '')) {
-      /* El sistema todavía no tiene la versión 1.4.0: se puede pagar igual y avisar por WhatsApp */
-      $('okId').textContent = 'envíanos tu diseño por WhatsApp'; $('paso1').hidden = true; $('paso2').hidden = false;
-      $('aPay').href = CONFIG.comprar + plan; return;
-    }
-    if (!r.ok) { $('err1').textContent = r.mensaje || 'No pudimos guardar. Inténtalo otra vez.'; return; }
-    $('okId').textContent = G.id; $('paso1').hidden = true; $('paso2').hidden = false; pintarPlanes();
-  }).catch(() => { b.disabled = false; b.textContent = 'Guardar mi diseño y pagar'; $('err1').textContent = 'Sin conexión. Revisa tu internet e inténtalo otra vez.'; });
+    fin();
+    if (r && r.ok) { irAPagar(true); return; }
+    const m = (r && r.mensaje) || '';
+    if (r && r.sesion === false || /no reconocida|no pudimos guardar|sesión/i.test(m) || !m) { sinSistema(); return; }
+    errorEn('err1', m);
+  }).catch(() => { fin(); sinSistema(); });
 });
 $('buy').addEventListener('click', () => {
-  if (!D.nombre.trim() || waNum(D.whatsapp).length < 11) { vista('E'); fm.elements[D.nombre.trim() ? 'whatsapp' : 'nombre'].focus(); say('Falta tu nombre o WhatsApp'); return; }
+  if (!D.nombre.trim() || !celOk(D.whatsapp, D.pais)) {
+    vista('E'); const el = fm.elements[D.nombre.trim() ? 'whatsapp' : 'nombre'];
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus();
+    say(D.nombre.trim() ? 'Revisa tu WhatsApp y el país' : 'Escribe el nombre de tu negocio'); return;
+  }
   if (EDITAR) {
     const b = $('buy'); b.disabled = true; b.textContent = 'Guardando…';
     guardar().then(r => { b.disabled = false; b.textContent = 'Guardar cambios'; say(r.ok ? '✓ Cambios guardados' : (r.mensaje || 'No se pudo guardar')); if (!r.ok) alertar(r.mensaje); })
@@ -524,6 +564,7 @@ function alertar(m) { if (m) { $('sub').textContent = m; window.scrollTo({ top: 
 function cargar(r) {
   const d = r.datos || {};
   D = Object.assign({}, VACIO, d, { redesIconos: d.redesIconos ? 'si' : '', servicios: (d.servicios && d.servicios.length) ? d.servicios : [['', '']] });
+  { const m = String(d.whatsapp || '').match(/^\+(\d+)\s+(\d+)$/); if (m) { D.pais = m[1] === '1' ? '1' : m[1]; D.whatsapp = m[2]; } }
   ['logo', 'portada', 'fondoFoto'].forEach(k => { D[k] = d[k] || ''; });
   G = { id: r.id, clave: r.clave || q.get('k') }; try { localStorage.setItem(GK, JSON.stringify(G)); } catch (e) {}
   if (r.plan) plan = r.plan;
@@ -533,7 +574,7 @@ $('bRec').addEventListener('click', () => { $('err2').textContent = ''; $('dlgR'
 $('cerrarR').addEventListener('click', () => $('dlgR').close());
 $('bRecuperar').addEventListener('click', () => {
   const b = $('bRecuperar'); b.disabled = true; $('err2').textContent = '';
-  api('recuperarTarjeta', { celular: $('rCel').value, pin: $('rPin').value.trim() }).then(r => {
+  api('recuperarTarjeta', { celular: intl($('rCel').value, $('rPais').value), pin: $('rPin').value.trim() }).then(r => {
     b.disabled = false;
     if (!r.ok) { $('err2').textContent = r.mensaje; return; }
     cargar(r); $('dlgR').close(); say('✓ Tu diseño está de vuelta');
