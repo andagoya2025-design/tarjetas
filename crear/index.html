@@ -238,7 +238,7 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
   <div class="fin" id="paso2" hidden>
     <div class="okbox">✓ <b>Tu diseño quedó guardado</b><br><small>Código: <b id="okId"></b> · vuelve a él con tu WhatsApp y tu clave</small></div>
     <a class="pay" id="aPay" target="_blank" rel="noopener">Pagar y subir mi comprobante →</a>
-    <p>Te llevamos a la página de pago… Cuando confirmemos tu pago, tu tarjeta se publica y te llega su link y su QR por WhatsApp.</p>
+    <p>Toca el botón para ir a pagar. Cuando confirmemos tu pago, tu tarjeta se publica y te llega su link y su QR por WhatsApp.</p>
   </div>
   <a class="ayuda" id="aWa" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>
 </div></dialog>
@@ -518,10 +518,11 @@ function pintarPlanes() {
 $('plans').addEventListener('click', e => { const b = e.target.closest('.plan'); if (!b) return; plan = b.dataset.k; pintarPlanes(); });
 function errorEn(id, m) { const e = $(id); e.textContent = m; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 function irAPagar(conDiseno) {
-  const url = CONFIG.comprar + plan + (conDiseno && G.id ? '&t=' + encodeURIComponent(G.id) : '');
+  const url = CONFIG.comprar + plan + (conDiseno && G.id ? '&t=' + encodeURIComponent(G.id) : '&d=wa');
   $('aPay').href = url; $('aPay').removeAttribute('target');
   $('paso1').hidden = true; $('paso2').hidden = false;
-  if (conDiseno) { $('okId').textContent = G.id; setTimeout(() => { location.href = url; }, 900); }
+  if (conDiseno) $('okId').textContent = G.id;
+  $('paso2').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function sinSistema() {
   /* No se pudo guardar en el sistema: no se pierde la venta. Envía su diseño por WhatsApp y paga igual. */
