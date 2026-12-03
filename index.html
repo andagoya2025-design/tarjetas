@@ -81,7 +81,7 @@ if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1);
 const pedir = document.getElementById('pedir');
 if (n) pedir.href = `https://wa.me/${n}?text=${encodeURIComponent(CONFIG.mensaje)}`; else pedir.hidden = true;
 document.getElementById('planes').innerHTML = CONFIG.planes.map(([t, p, d, id]) =>
-  `<div class="card"><h3>${esc(t)}</h3><div class="pr">${esc(p)}</div><p>${esc(d)}</p>${id && CONFIG.comprar ? `<a class="btn p cb" href="${esc(CONFIG.comprar + id)}">Comprar</a>` : ''}</div>`).join('');
+  `<div class="card"><h3>${esc(t)}</h3><div class="pr">${esc(p)}</div><p>${esc(d)}</p>${id && CONFIG.comprar ? `<a class="btn p cb" href="crear/?plan=${esc(id)}">Diseñar y comprar</a>` : ''}</div>`).join('');
 }
 </script>
 </body>

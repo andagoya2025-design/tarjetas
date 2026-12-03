@@ -306,7 +306,7 @@ let D;
 try { D = Object.assign({}, VACIO, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { D = Object.assign({}, VACIO); }
 const q = new URLSearchParams(location.search);
 if (DIS.some(x => x[0] === q.get('d'))) D.diseno = q.get('d');
-let plan = 'pro';
+let plan = ['basica', 'pro', 'elite'].includes(new URLSearchParams(location.search).get('plan')) ? new URLSearchParams(location.search).get('plan') : 'pro';
 const GK = 'iasyn-crear-id';
 let G = {}; try { G = JSON.parse(localStorage.getItem(GK)) || {}; } catch (e) {}
 const pend = {};
