@@ -228,7 +228,7 @@ function tarjeta(d) {
     facebook: d.facebook || '', web: d.web || '', direccion: d.ubicacion || '', horario: d.horario || '',
     servicios, galeria: [], firma: d.firma || '',
     fuente: d.fuente || '', botones: d.botones || '', estiloBoton: d.estiloBoton || '', fondo: d.fondo || '',
-    fondoColor: d.fondoColor || '', fondoFoto: d.fondo === 'foto' ? 'fondo.jpg' : '', redesIconos: d.redesIconos === 'si'
+    fondoColor: d.fondoColor || '', fondoFoto: d.fondo === 'foto' ? 'fondo.jpg' : '', redesIconos: d.redesIconos === 'si', mapa: d.mapa || ''
   };
   const json = JSON.stringify(DATOS, null, 2).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>

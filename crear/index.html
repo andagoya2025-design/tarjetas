@@ -11,9 +11,9 @@ const CONFIG = {
   whatsapp: "0986535080",
   comprar: "https://andagoya2025-design.github.io/iasynplataform/comprar.html?s=tarjeta-digital&o=",
   planes: [
-    ["basica", "Básica", "$15", "Logo, WhatsApp, redes, ubicación y QR."],
-    ["pro", "Pro", "$29", "Básica + servicios con botón de pedido y 1 cambio gratis.", "Recomendado"],
-    ["elite", "Premium Elite", "$59", "Tú la editas cuando quieras, galería y estadísticas. Incluye 1er año."]
+    ["basica", "Básica", "$15", "Para tener tu tarjeta ya.", "", ["Tu logo, nombre y frase", "WhatsApp, llamar, redes y ubicación", "Código QR para imprimir", "Cualquiera de los 5 diseños"]],
+    ["pro", "Pro", "$29", "La más completa para vender.", "Recomendado", ["Todo lo de la Básica", "Lista de servicios o productos con botón «pedir»", "Horario de atención", "1 cambio gratis después de entregada"]],
+    ["elite", "Premium Elite", "$59", "Incluye el primer año. Renovación $24/año.", "", ["Todo lo de la Pro", "Tú la editas cuando quieras", "Galería de fotos", "Cambios ilimitados durante el año"]]
   ]
 };
 </script>
@@ -103,10 +103,11 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 
   <section class="paso"><h2><i>2</i>Tu negocio</h2><div class="f">
     <label class="w">Nombre o negocio<input name="nombre" placeholder="Ej. Panadería Lucy" maxlength="60"></label>
-    <label class="w">¿A qué te dedicas?<input name="rubro" placeholder="Ej. Pan artesanal y pasteles por encargo" maxlength="80"></label>
-    <label class="w">Frase corta <small>opcional</small><input name="frase" placeholder="Ej. Recién horneado todos los días" maxlength="110"></label>
+    <label class="w">¿A qué te dedicas? <small>escribe o elige una sugerencia</small><input name="rubro" list="lRub" placeholder="Ej. Pan artesanal y pasteles por encargo" maxlength="80"></label>
+    <label class="w">Frase corta <small>opcional · elige una idea o escribe la tuya</small><input name="frase" list="lFra" placeholder="Ej. Recién horneado todos los días" maxlength="110"></label>
+    <datalist id="lRub"></datalist><datalist id="lFra"></datalist>
     <div class="w up">
-      <label style="flex:1">Tu logo o foto <small>opcional</small><input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp"></label>
+      <label style="flex:1">Tu logo o foto <small>opcional · tomamos sus colores automáticamente</small><input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp"></label>
       <img id="pLogo" alt="" hidden><button type="button" class="ghost" id="xLogo" hidden>Quitar</button>
     </div>
     <div class="w up" id="boxPort" hidden>
@@ -139,12 +140,16 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
     <label>Correo<input name="correo" type="email"></label>
     <label>Sitio web<input name="web" inputmode="url"></label>
     <label class="w">Dirección o ciudad<input name="direccion" placeholder="Ej. Urdesa, Guayaquil"></label>
-    <label class="w">Horario <small>opcional, una línea por día</small><textarea name="horario" placeholder="Lunes a sábado 7:00 a 19:00"></textarea></label>
+    <div class="w up"><button type="button" class="ghost" id="gps">📍 Usar mi ubicación actual (GPS)</button><small id="gpsOk" style="color:#1fa855;font-weight:600"></small></div>
+    <div class="w"><label>Horario <small>opcional · toca una opción o escríbelo</small></label>
+      <div class="chips" id="hor" style="margin:6px 0 8px"></div>
+      <textarea name="horario" aria-label="Horario" placeholder="Lunes a sábado 7:00 a 19:00"></textarea></div>
   </div></section>
 
   <section class="paso"><h2><i>6</i>Tus servicios o productos <small style="font:400 14px 'Red Hat Text';color:var(--soft)">opcional</small></h2>
     <div class="sv" id="sv"></div>
     <button type="button" class="ghost" id="addS" style="margin-top:10px">+ Agregar servicio</button>
+    <p class="nt" style="margin:10px 0 0">Hasta 12. Cada servicio sale en tu tarjeta con un botón que abre tu WhatsApp preguntando por él. Toca × para quitarlo.</p>
   </section>
 </form>
 
@@ -190,6 +195,9 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 .plan[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
 .plan b{font:800 18px "Red Hat Display",sans-serif}.plan .pr{font:900 24px "Red Hat Display",sans-serif;color:var(--acc);grid-row:span 2;align-self:center}
 .plan small{color:var(--soft);font-size:14px}
+.plan ul{grid-column:1/-1;margin:8px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
+.plan li::before{content:"✓ ";color:#1fa855;font-weight:700}
+.plan[aria-pressed=false] ul{display:none}
 .plan .tag{position:absolute;top:-10px;left:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
 .fin{display:grid;gap:10px;margin-top:18px}
 .fin a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;font-weight:700;text-decoration:none;text-align:center;padding:0 14px}
@@ -205,7 +213,7 @@ dialog::backdrop{background:rgba(7,15,38,.6)}
 <dialog id="dlg"><div class="dl" style="position:relative">
   <button class="x" id="cerrar" aria-label="Cerrar">×</button>
   <h2>Elige tu plan</h2>
-  <p>Tu diseño queda tal como lo ves. Pagas una sola vez.</p>
+  <p>Toca un plan para ver qué incluye. Tu diseño queda tal como lo ves y pagas una sola vez.</p>
   <div class="plans" id="plans"></div>
   <div class="fin">
     <a class="wa" id="aWa" target="_blank" rel="noopener">1 · Enviar mi diseño por WhatsApp</a>
@@ -225,6 +233,7 @@ const DIS = [
   ['portada','Portada','Foto grande','linear-gradient(180deg,#14b8a6 0 45%,#fff 45%)'],
   ['vibrante','Vibrante','Degradado','linear-gradient(135deg,#7c3aed,#ff4d8d)']
 ];
+let LOGO = null;
 const PAL = [['#0f4c81','#14b8a6'],['#0b1f4b','#e0115f'],['#0f5257','#f2a541'],['#7a1f3d','#f4b6c2'],['#3b2416','#e3a857'],['#111111','#e4002b'],['#14532d','#facc15'],['#1e3a5f','#ff7a59']];
 const OPS = {
   fuente: [['','Normal'],['moderna','Moderna'],['elegante','Elegante'],['redonda','Redondeada'],['fuerte','Fuerte'],['clasica','Clásica']],
@@ -245,10 +254,12 @@ const RUB = [
   ['Mecánico','ejecutiva',['#1e3a5f','#ff7a59'],'Mecánica automotriz','Tu carro en buenas manos',[['Cambio de aceite',''],['Frenos y suspensión',''],['Diagnóstico por escáner','']],'Lunes a sábado 8:00 a 18:00'],
   ['Fotógrafo','minimal',['#111111','#111111'],'Fotografía de eventos y retratos','Momentos que se quedan para siempre',[['Bodas y quinceañeras',''],['Sesiones de retrato',''],['Fotos de producto','']],'Con cita previa']
 ];
+const HOR = ['Lunes a viernes 9:00 a 18:00', 'Lunes a sábado 8:00 a 19:00', 'Todos los días 9:00 a 21:00', 'Sábados 9:00 a 13:00', 'Con cita previa', 'Abierto 24 horas'];
+const FRASES = ['Atención rápida y de confianza', 'Calidad que se nota', 'Te atendemos con cariño', 'Precios justos, servicio de primera', 'Pide por WhatsApp y te lo llevamos', 'Más de 10 años de experiencia'];
 const EJ = { nombre:'Tu negocio aquí', rubro:'Lo que haces, en una línea', frase:'', whatsapp:'0991234567' };
 const VACIO = { diseno:'ejecutiva', nombre:'', rubro:'', frase:'', logo:'', portada:'', colorPrincipal:'#0f4c81', colorAcento:'#14b8a6',
   whatsapp:'', instagram:'', tiktok:'', facebook:'', correo:'', web:'', direccion:'', horario:'', servicios:[['','']],
-  fuente:'', botones:'', estiloBoton:'', fondo:'', fondoColor:'#f1f3f8', fondoFoto:'', redesIconos:'' };
+  mapa:'', fuente:'', botones:'', estiloBoton:'', fondo:'', fondoColor:'#f1f3f8', fondoFoto:'', redesIconos:'' };
 let D;
 try { D = Object.assign({}, VACIO, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { D = Object.assign({}, VACIO); }
 const q = new URLSearchParams(location.search);
@@ -281,11 +292,16 @@ function render() {
 function pintar() {
   for (const el of fm.elements) if (el.name && el.name in D && typeof D[el.name] === 'string') el.value = D[el.name];
   $('dis').innerHTML = DIS.map(([k, t, s, g]) => `<button type="button" data-k="${k}" aria-pressed="${D.diseno === k}"><div class="sw" style="background:${g}"></div><b>${t}</b><small>${s}</small></button>`).join('');
-  $('pal').innerHTML = PAL.map(([a, b], i) => `<button type="button" data-i="${i}" aria-label="Colores ${i + 1}" aria-pressed="${a === D.colorPrincipal && b === D.colorAcento}"><i style="background:${a}"></i><i style="background:${b}"></i></button>`).join('');
+  const PL = LOGO ? [LOGO].concat(PAL) : PAL;
+  $('pal').innerHTML = PL.map(([a, b], i) => `<button type="button" data-i="${i}" aria-label="Colores ${i + 1}" aria-pressed="${a === D.colorPrincipal && b === D.colorAcento}"><i style="background:${a}"></i><i style="background:${b}"></i></button>`).join('');
   $('pLogo').hidden = $('xLogo').hidden = !D.logo; if (D.logo) $('pLogo').src = D.logo;
   $('pPort').hidden = $('xPort').hidden = !D.portada; if (D.portada) $('pPort').src = D.portada;
   $('boxPort').hidden = D.diseno !== 'portada';
   document.querySelectorAll('.chips[data-g]').forEach(c => { const g = c.dataset.g; c.innerHTML = OPS[g].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${(D[g] || '') === k}">${t}</button>`).join(''); });
+  $('lRub').innerHTML = RUB.map(x => `<option value="${esc(x[3])}">`).join('');
+  $('lFra').innerHTML = RUB.map(x => x[4]).concat(FRASES).map(x => `<option value="${esc(x)}">`).join('');
+  $('hor').innerHTML = HOR.map((x, i) => `<button type="button" data-i="${i}">${x}</button>`).join('');
+  $('gpsOk').textContent = D.mapa ? '✓ Ubicación GPS guardada' : '';
   $('rub').innerHTML = RUB.map((x, i) => `<button type="button" data-i="${i}">${x[0]}</button>`).join('');
   $('boxFc').hidden = D.fondo !== 'color'; $('boxFf').hidden = D.fondo !== 'foto';
   $('pFondo').hidden = !D.fondoFoto; if (D.fondoFoto) $('pFondo').src = D.fondoFoto;
@@ -316,7 +332,20 @@ $('rub').addEventListener('click', e => {
   if (!D.nombre) D.nombre = '';
   pintar(); render(); say('Ejemplo de ' + t + ' listo');
 });
-$('pal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [D.colorPrincipal, D.colorAcento] = PAL[+b.dataset.i]; pintar(); render(); });
+$('hor').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = HOR[+b.dataset.i]; D.horario = D.horario && !D.horario.includes(t) ? D.horario + '\n' + t : t; pintar(); render();
+});
+$('gps').addEventListener('click', () => {
+  if (!navigator.geolocation) { $('gpsOk').textContent = 'Tu teléfono no permite GPS aquí'; return; }
+  $('gpsOk').textContent = 'Buscando…';
+  navigator.geolocation.getCurrentPosition(p => {
+    D.mapa = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+    if (!D.direccion) D.direccion = 'Ver en el mapa';
+    pintar(); render();
+  }, () => { $('gpsOk').textContent = 'No se pudo. Activa la ubicación y vuelve a tocar.'; }, { enableHighAccuracy: true, timeout: 12000 });
+});
+$('pal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [D.colorPrincipal, D.colorAcento] = (LOGO ? [LOGO].concat(PAL) : PAL)[+b.dataset.i]; pintar(); render(); });
 $('sv').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   D.servicios.splice(+b.closest('.row').dataset.i, 1); pintarServ(); render();
@@ -327,15 +356,36 @@ $('addS').addEventListener('click', () => {
   const r = $('sv').lastElementChild; if (r) r.querySelector('input').focus();
 });
 
+function hex(r, g, b) { return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); }
+function lumi(r, g, b) { return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; }
+function coloresDe(cv) {
+  const x = cv.getContext('2d'), px = x.getImageData(0, 0, cv.width, cv.height).data, cub = {};
+  for (let i = 0; i < px.length; i += 16) {
+    const [r, g, b, a] = [px[i], px[i + 1], px[i + 2], px[i + 3]]; if (a < 128) continue;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = lumi(r, g, b);
+    if (l > 0.93 || (mx - mn < 18 && l > 0.85)) continue;
+    const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5), c = cub[k] || (cub[k] = { n: 0, r: 0, g: 0, b: 0, s: 0 });
+    c.n++; c.r += r; c.g += g; c.b += b; c.s += mx - mn;
+  }
+  const L = Object.values(cub).map(c => ({ n: c.n, r: c.r / c.n, g: c.g / c.n, b: c.b / c.n, s: c.s / c.n })).sort((a, b) => b.n * (1 + b.s / 80) - a.n * (1 + a.s / 80));
+  if (!L.length) return null;
+  const a = L[0], dist = (p, q) => Math.hypot(p.r - q.r, p.g - q.g, p.b - q.b);
+  let b = L.find(c => dist(c, a) > 90) || { r: Math.min(255, a.r + 90), g: Math.min(255, a.g + 90), b: Math.min(255, a.b + 90) };
+  let p = a, q = b; if (lumi(p.r, p.g, p.b) > lumi(q.r, q.g, q.b)) [p, q] = [q, p];
+  if (lumi(p.r, p.g, p.b) > 0.45) { p = { r: p.r * .55, g: p.g * .55, b: p.b * .55 }; }
+  return [hex(p.r, p.g, p.b), hex(q.r, q.g, q.b)];
+}
 function imagen(input, W, H, campo) {
   input.addEventListener('change', () => {
     const f = input.files[0]; if (!f) return;
     const img = new Image();
     img.onload = () => {
       const c = document.createElement('canvas'); c.width = W; c.height = H;
-      const x = c.getContext('2d'), r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
+      const x = c.getContext('2d'), entero = campo === 'logo';
+      const r = entero ? Math.min(W / img.width, H / img.height) * 0.9 : Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
       x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-      D[campo] = c.toDataURL('image/jpeg', .85);
+      D[campo] = entero ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85);
+      if (entero) { const col = coloresDe(c); if (col) { [D.colorPrincipal, D.colorAcento] = col; LOGO = col; say('Colores tomados de tu logo'); } }
       URL.revokeObjectURL(img.src); pintar(); render();
     };
     img.onerror = () => say('No se pudo leer la imagen');
@@ -377,7 +427,7 @@ function codigo() {
   return 'IASYN1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 }
 function pintarPlanes() {
-  $('plans').innerHTML = CONFIG.planes.map(([k, t, p, d, tag]) => `<button type="button" class="plan" data-k="${k}" aria-pressed="${plan === k}">${tag ? `<span class="tag">${tag}</span>` : ''}<b>${t}</b><span class="pr">${p}</span><small>${d}</small></button>`).join('');
+  $('plans').innerHTML = CONFIG.planes.map(([k, t, p, d, tag, inc]) => `<button type="button" class="plan" data-k="${k}" aria-pressed="${plan === k}">${tag ? `<span class="tag">${tag}</span>` : ''}<b>${t}</b><span class="pr">${p}</span><small>${d}</small>${inc ? `<ul>${inc.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</button>`).join('');
   const pl = CONFIG.planes.find(x => x[0] === plan);
   const dis = DIS.find(x => x[0] === D.diseno);
   const S = (D.servicios || []).filter(x => x[0] && x[0].trim()).map(x => '• ' + x[0] + (x[1] ? ' – ' + x[1] : '')).join('\n');
@@ -388,7 +438,7 @@ function pintarPlanes() {
     `Nombre: ${D.nombre || '-'}`, `Rubro: ${D.rubro || '-'}`, D.frase && `Frase: ${D.frase}`,
     `WhatsApp: ${D.whatsapp || '-'}`, D.instagram && `Instagram: @${D.instagram.replace(/^@/, '')}`, D.tiktok && `TikTok: @${D.tiktok.replace(/^@/, '')}`,
     D.facebook && `Facebook: ${D.facebook}`, D.correo && `Correo: ${D.correo}`, D.web && `Web: ${D.web}`,
-    D.direccion && `Dirección: ${D.direccion}`, D.horario && `Horario: ${D.horario}`, S && `Servicios:\n${S}`,
+    D.direccion && `Dirección: ${D.direccion}`, D.mapa && `GPS: https://maps.google.com/?q=${D.mapa}`, D.horario && `Horario: ${D.horario}`, S && `Servicios:\n${S}`,
     (D.logo || D.portada || D.fondoFoto) && ' ', (D.logo || D.portada || D.fondoFoto) && 'Te envío mi logo/fotos aquí en el chat.',
     ' ', 'Código de diseño (para IASYN):', codigo()
   ].filter(x => typeof x === 'string' && x !== '').map(x => x === ' ' ? '' : x).join('\n');
