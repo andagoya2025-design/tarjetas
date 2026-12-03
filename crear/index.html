@@ -234,7 +234,9 @@ const DIS = [
   ['vibrante','Vibrante','Degradado','linear-gradient(135deg,#7c3aed,#ff4d8d)']
 ];
 let LOGO = null;
-const PAL = [['#0f4c81','#14b8a6'],['#0b1f4b','#e0115f'],['#0f5257','#f2a541'],['#7a1f3d','#f4b6c2'],['#3b2416','#e3a857'],['#111111','#e4002b'],['#14532d','#facc15'],['#1e3a5f','#ff7a59']];
+const PAL = [['#0f4c81','#14b8a6'],['#0b1f4b','#e0115f'],['#0f5257','#f2a541'],['#7a1f3d','#f4b6c2'],['#3b2416','#e3a857'],['#111111','#e4002b'],['#14532d','#facc15'],['#1e3a5f','#ff7a59'],
+  ['#4c1d95','#f59e0b'],['#134e4a','#5eead4'],['#7c2d12','#fb923c'],['#1e40af','#60a5fa'],['#831843','#f472b6'],['#365314','#a3e635'],['#0c4a6e','#38bdf8'],['#3f3f46','#a1a1aa'],
+  ['#9f1239','#fda4af'],['#064e3b','#34d399'],['#1c1917','#d6b36a'],['#0e7490','#fde047'],['#b91c1c','#fef08a'],['#1e293b','#22d3ee'],['#5b21b6','#c4b5fd'],['#166534','#86efac']];
 const OPS = {
   fuente: [['','Normal'],['moderna','Moderna'],['elegante','Elegante'],['redonda','Redondeada'],['fuerte','Fuerte'],['clasica','Clásica']],
   botones: [['','Normal'],['redondo','Redondos'],['cuadrado','Cuadrados'],['pildora','Píldora']],
@@ -252,6 +254,17 @@ const RUB = [
   ['Gimnasio','vibrante',['#14532d','#facc15'],'Gimnasio y entrenamiento personal','Tu mejor versión empieza hoy',[['Mensualidad',''],['Entrenador personal',''],['Clases grupales','']],'Lunes a sábado 5:00 a 22:00'],
   ['Tienda de ropa','portada',['#111111','#e4002b'],'Moda para toda la familia','Lo nuevo de la temporada, a tu medida',[['Ropa de mujer',''],['Ropa de hombre',''],['Envíos a todo el país','']],'Lunes a domingo 10:00 a 20:00'],
   ['Mecánico','ejecutiva',['#1e3a5f','#ff7a59'],'Mecánica automotriz','Tu carro en buenas manos',[['Cambio de aceite',''],['Frenos y suspensión',''],['Diagnóstico por escáner','']],'Lunes a sábado 8:00 a 18:00'],
+  ['Veterinaria','ejecutiva',['#134e4a','#5eead4'],'Clínica veterinaria','Cuidamos a tu mascota como de la familia',[['Consulta veterinaria',''],['Vacunas y desparasitación',''],['Baño y peluquería','']],'Lunes a sábado 9:00 a 19:00'],
+  ['Farmacia','minimal',['#166534','#86efac'],'Farmacia y productos de salud','Tus medicinas a domicilio',[['Medicinas',''],['Toma de presión',''],['Entregas a domicilio','']],'Todos los días 8:00 a 22:00'],
+  ['Contador','elegante',['#1c1917','#d6b36a'],'Contador · Tributación y SRI','Tus impuestos al día, sin estrés',[['Declaraciones de IVA y renta',''],['Facturación electrónica',''],['Contabilidad para negocios','']],'Lunes a viernes 9:00 a 18:00'],
+  ['Inmobiliaria','portada',['#0c4a6e','#38bdf8'],'Venta y alquiler de propiedades','Encuentra tu próximo hogar',[['Casas en venta',''],['Departamentos en alquiler',''],['Avalúos','']],'Lunes a sábado 9:00 a 18:00'],
+  ['Cafetería','portada',['#3b2416','#d6b36a'],'Café de especialidad y postres','El mejor café para empezar tu día',[['Café de especialidad',''],['Desayunos',''],['Postres caseros','']],'Todos los días 7:00 a 20:00'],
+  ['Pizzería','vibrante',['#b91c1c','#fef08a'],'Pizzas artesanales a domicilio','Recién salida del horno',[['Pizza familiar',''],['Combos para compartir',''],['Delivery gratis cerca','']],'Martes a domingo 16:00 a 23:00'],
+  ['Barbería','elegante',['#111111','#d6b36a'],'Barbería clásica y moderna','Tu estilo, en manos expertas',[['Corte de cabello',''],['Arreglo de barba',''],['Corte + barba','']],'Lunes a sábado 10:00 a 20:00'],
+  ['Spa','minimal',['#831843','#f472b6'],'Spa y masajes','Date el descanso que mereces',[['Masaje relajante',''],['Limpieza facial',''],['Paquetes para parejas','']],'Martes a domingo 10:00 a 19:00'],
+  ['Profesor','ejecutiva',['#1e40af','#60a5fa'],'Clases particulares','Aprende a tu ritmo, con resultados',[['Matemáticas',''],['Inglés',''],['Preparación para exámenes','']],'Con cita previa'],
+  ['Ferretería','ejecutiva',['#7c2d12','#fb923c'],'Ferretería y materiales de construcción','Todo para tu obra en un solo lugar',[['Herramientas',''],['Materiales de construcción',''],['Pintura','']],'Lunes a sábado 7:30 a 18:30'],
+  ['Transporte','vibrante',['#0e7490','#fde047'],'Transporte y mudanzas','Llegamos a tiempo, siempre',[['Mudanzas',''],['Fletes',''],['Viajes a otras ciudades','']],'Todos los días 24 horas'],
   ['Fotógrafo','minimal',['#111111','#111111'],'Fotografía de eventos y retratos','Momentos que se quedan para siempre',[['Bodas y quinceañeras',''],['Sesiones de retrato',''],['Fotos de producto','']],'Con cita previa']
 ];
 const HOR = ['Lunes a viernes 9:00 a 18:00', 'Lunes a sábado 8:00 a 19:00', 'Todos los días 9:00 a 21:00', 'Sábados 9:00 a 13:00', 'Con cita previa', 'Abierto 24 horas'];
