@@ -18,6 +18,15 @@ tarjetas/
     └── ...           → Una carpeta por cliente.
 ```
 
+## Estilos extra (campos opcionales en DATOS)
+fuente: moderna|elegante|redonda|fuerte|clasica · botones: redondo|cuadrado|pildora · estiloBoton: relleno|borde|sombra ·
+fondo: color|degradado|foto (+ fondoColor, fondoFoto) · redesIconos: true/false. Botón «Compartir esta tarjeta» en todas.
+
+## Flujo de venta
+Cliente diseña en crear/ → «La quiero» → envía su diseño por WhatsApp (incluye «Código de diseño IASYN1:...») y paga en la plataforma →
+tú confirmas el pago en el panel → en generador/ pegas el código → «Cargar diseño del cliente» → agregas su logo → «Copiar tarjeta lista» →
+pegas en clientes/NOMBRE/index.html → le envías el link.
+
 ## Link de cada cliente
 
 https://andagoya2025-design.github.io/tarjetas/clientes/NOMBRE-CARPETA/

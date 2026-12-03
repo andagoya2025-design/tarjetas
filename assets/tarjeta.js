@@ -20,6 +20,17 @@
   r.style.setProperty('--c1', c1); r.style.setProperty('--c2', c2);
   r.style.setProperty('--on', lum(c2) > .45 ? '#111' : '#fff');
   r.dataset.d = dis;
+  /* Estilos extra (todos opcionales; sin ellos la tarjeta se ve como siempre) */
+  const OP = { fuente: ['moderna','elegante','redonda','fuerte','clasica'], botones: ['redondo','cuadrado','pildora'], estiloBoton: ['relleno','borde','sombra'], fondo: ['color','degradado','foto'] };
+  if (OP.fuente.includes(d.fuente)) r.dataset.f = d.fuente;
+  if (OP.botones.includes(d.botones)) r.dataset.bt = d.botones;
+  if (OP.estiloBoton.includes(d.estiloBoton)) r.dataset.be = d.estiloBoton;
+  if (OP.fondo.includes(d.fondo)) {
+    const bg = d.fondo === 'color' ? (d.fondoColor || '#f1f3f8')
+      : d.fondo === 'degradado' ? `linear-gradient(160deg, ${c1}, ${c2})`
+      : (d.fondoFoto ? `linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.28)), url("${String(d.fondoFoto).replace(/["\\)]/g, '')}") center / cover fixed` : '');
+    if (bg) { r.dataset.fondo = d.fondo; r.style.setProperty('--fondo', bg); }
+  }
   document.title = d.nombre || 'Tarjeta digital';
   const mt = document.createElement('meta'); mt.name = 'theme-color';
   mt.content = dis === 'elegante' ? '#0e0e10' : dis === 'minimal' ? '#ffffff' : c1; document.head.appendChild(mt);
@@ -34,18 +45,20 @@
     web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     map:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
     ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-    clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+    clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    sh:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'
   };
   const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
-  const B = [];
+  const B = [], R = [], ICO = !!d.redesIconos;
+  const red = (k, t, s, h) => (ICO ? R : B).push(['', k, t, s, h]);
   if (n) B.push(['main','wa','Escríbeme por WhatsApp', d.whatsapp, wa(d.mensaje || 'Hola, vi tu tarjeta digital')]);
   if (n) B.push(['','tel','Llamar', d.whatsapp, 'tel:+' + n]);
-  if (d.correo) B.push(['','mail','Correo', d.correo, 'mailto:' + d.correo]);
-  if (d.instagram) B.push(['','ig','Instagram', '@' + user(d.instagram), 'https://instagram.com/' + user(d.instagram)]);
-  if (d.tiktok) B.push(['','tt','TikTok', '@' + user(d.tiktok), 'https://www.tiktok.com/@' + user(d.tiktok)]);
-  if (d.facebook) B.push(['','fb','Facebook', user(d.facebook), 'https://facebook.com/' + user(d.facebook)]);
-  if (d.web) { const u = /^https?:/.test(d.web) ? d.web : 'https://' + d.web; B.push(['','web','Sitio web', u.replace(/^https?:\/\//, ''), u]); }
+  if (d.correo) red('mail','Correo', d.correo, 'mailto:' + d.correo);
+  if (d.instagram) red('ig','Instagram', '@' + user(d.instagram), 'https://instagram.com/' + user(d.instagram));
+  if (d.tiktok) red('tt','TikTok', '@' + user(d.tiktok), 'https://www.tiktok.com/@' + user(d.tiktok));
+  if (d.facebook) red('fb','Facebook', user(d.facebook), 'https://facebook.com/' + user(d.facebook));
+  if (d.web) { const u = /^https?:/.test(d.web) ? d.web : 'https://' + d.web; red('web','Sitio web', u.replace(/^https?:\/\//, ''), u); }
   if (d.direccion) B.push(['','map','Ubicación', d.direccion, 'https://maps.google.com/?q=' + encodeURIComponent(d.direccion)]);
 
   const S = (d.servicios || []).filter(x => x && x[0]);
@@ -63,14 +76,27 @@
   ${d.rubro ? `<div class="r">${esc(d.rubro)}</div>` : ''}
   ${d.frase ? `<p class="t">${esc(d.frase)}</p>` : ''}
 </div></header>
+${R.length ? `<nav class="rs" aria-label="Redes">${R.map(([c,k,t,s,h]) => `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(t)}" title="${esc(t)}">${ic(k)}</a>`).join('')}</nav>` : ''}
 <nav class="a">${B.map(([c,k,t,s,h]) => `<a class="b ${c}" href="${esc(h)}" target="_blank" rel="noopener">${ic(k)}<span>${esc(t)}<small>${esc(s)}</small></span></a>`).join('')}</nav>
 ${d.horario ? `<section class="x hr">${ic('clk')}<div><h2>Horario</h2><p>${esc(d.horario)}</p></div></section>` : ''}
 ${S.length ? `<section class="x"><h2>Servicios</h2>${S.map(([t, s]) => `<a class="s" href="${n ? esc(wa('Hola, quiero información sobre ' + t)) : '#'}" target="_blank" rel="noopener">${ic('ok')}<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></a>`).join('')}</section>` : ''}
 ${G.length ? `<section class="x"><h2>Galería</h2><div class="gl">${G.map(g => `<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div></section>` : ''}
 ${qr ? `<section class="x q"><div class="qr">${qr}</div><div><h2>Escanea y escríbeme</h2><p>Abre WhatsApp directo.</p><button class="v" id="vc">Guardar contacto</button></div></section>` : ''}
+<button class="sh" id="sh" type="button">${ic('sh')}<span>Compartir esta tarjeta</span></button>
 ${d.firma ? `<footer class="f">${esc(d.firma)}</footer>` : ''}
 </main>`;
 
+  const sh = document.getElementById('sh');
+  sh.addEventListener('click', async () => {
+    const u = location.href.startsWith('http') ? location.href.split('?')[0] : '';
+    const sp = sh.querySelector('span'), t0 = sp.textContent;
+    try {
+      if (navigator.share && u) { await navigator.share({ title: d.nombre || 'Tarjeta digital', text: d.rubro || '', url: u }); return; }
+      if (u) { await navigator.clipboard.writeText(u); sp.textContent = 'Link copiado'; }
+      else sp.textContent = 'Disponible cuando esté publicada';
+    } catch (e) { sp.textContent = 'No se pudo compartir'; }
+    setTimeout(() => sp.textContent = t0, 2000);
+  });
   const vc = document.getElementById('vc');
   if (vc) vc.addEventListener('click', () => {
     const cl = v => String(v || '').replace(/[\n\r]/g, ' ');

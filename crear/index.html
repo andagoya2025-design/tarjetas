@@ -81,6 +81,12 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .up img{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
 .ghost{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.nt{margin:-6px 0 12px;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.op{padding:12px 0;border-top:1px solid #edf0f6}.op:first-of-type{border:0;padding-top:0}
+.op>b{display:block;font-size:14px;margin-bottom:8px}
 .sv{display:grid;gap:8px}
 .sv .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px}
 .sv .row button{border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--soft);font-size:20px}
@@ -88,6 +94,11 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 </style>
 <main class="grid" id="grid" data-v="E">
 <form class="fm" id="fm" autocomplete="off">
+  <section class="paso"><h2><i>★</i>Empieza rápido: ¿a qué te dedicas?</h2>
+    <p class="nt">Toca tu rubro y llenamos un ejemplo. Luego solo cambias tus datos.</p>
+    <div class="chips" id="rub"></div>
+  </section>
+
   <section class="paso"><h2><i>1</i>Elige tu diseño</h2><div class="dis" id="dis"></div></section>
 
   <section class="paso"><h2><i>2</i>Tu negocio</h2><div class="f">
@@ -109,7 +120,18 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
     <div class="cols"><label>Principal <input type="color" name="colorPrincipal"></label><label>Botón <input type="color" name="colorAcento"></label></div>
   </section>
 
-  <section class="paso"><h2><i>4</i>Cómo te contactan</h2><div class="f">
+  <section class="paso"><h2><i>4</i>Personaliza más</h2>
+    <div class="op"><b>Tipo de letra</b><div class="chips" data-g="fuente"></div></div>
+    <div class="op"><b>Forma de botones</b><div class="chips" data-g="botones"></div></div>
+    <div class="op"><b>Estilo de botones</b><div class="chips" data-g="estiloBoton"></div></div>
+    <div class="op"><b>Fondo</b><div class="chips" data-g="fondo"></div>
+      <div class="up" id="boxFc" hidden style="margin-top:10px"><label style="grid-template-columns:auto auto;align-items:center">Color de fondo <input type="color" name="fondoColor" style="width:56px;padding:2px"></label></div>
+      <div class="up" id="boxFf" hidden style="margin-top:10px"><label style="flex:1">Foto de fondo<input type="file" id="fFondo" accept="image/png,image/jpeg,image/webp"></label><img id="pFondo" alt="" hidden></div>
+    </div>
+    <div class="op"><b>Redes sociales</b><div class="chips" data-g="redesIconos"></div></div>
+  </section>
+
+  <section class="paso"><h2><i>5</i>Cómo te contactan</h2><div class="f">
     <label>WhatsApp<input name="whatsapp" inputmode="tel" placeholder="0991234567"></label>
     <label>Instagram <small>sin @</small><input name="instagram" placeholder="tunegocio"></label>
     <label>TikTok <small>sin @</small><input name="tiktok"></label>
@@ -120,7 +142,7 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
     <label class="w">Horario <small>opcional, una línea por día</small><textarea name="horario" placeholder="Lunes a sábado 7:00 a 19:00"></textarea></label>
   </div></section>
 
-  <section class="paso"><h2><i>5</i>Tus servicios o productos <small style="font:400 14px 'Red Hat Text';color:var(--soft)">opcional</small></h2>
+  <section class="paso"><h2><i>6</i>Tus servicios o productos <small style="font:400 14px 'Red Hat Text';color:var(--soft)">opcional</small></h2>
     <div class="sv" id="sv"></div>
     <button type="button" class="ghost" id="addS" style="margin-top:10px">+ Agregar servicio</button>
   </section>
@@ -204,9 +226,29 @@ const DIS = [
   ['vibrante','Vibrante','Degradado','linear-gradient(135deg,#7c3aed,#ff4d8d)']
 ];
 const PAL = [['#0f4c81','#14b8a6'],['#0b1f4b','#e0115f'],['#0f5257','#f2a541'],['#7a1f3d','#f4b6c2'],['#3b2416','#e3a857'],['#111111','#e4002b'],['#14532d','#facc15'],['#1e3a5f','#ff7a59']];
+const OPS = {
+  fuente: [['','Normal'],['moderna','Moderna'],['elegante','Elegante'],['redonda','Redondeada'],['fuerte','Fuerte'],['clasica','Clásica']],
+  botones: [['','Normal'],['redondo','Redondos'],['cuadrado','Cuadrados'],['pildora','Píldora']],
+  estiloBoton: [['','Normal'],['relleno','Relleno'],['borde','Solo borde'],['sombra','Con sombra']],
+  fondo: [['','Normal'],['color','Color'],['degradado','Degradado'],['foto','Foto']],
+  redesIconos: [['','Botones grandes'],['si','Íconos en fila']]
+};
+const RUB = [
+  ['Dentista','portada',['#0f4c81','#14b8a6'],'Odontología general y estética','Sonrisas sanas, sin dolor y con precios claros',[['Limpieza dental','Revisión completa'],['Blanqueamiento','En una sesión'],['Ortodoncia','Brackets y alineadores']],'Lunes a viernes 9:00 a 18:00\nSábados 9:00 a 13:00'],
+  ['Médico','minimal',['#0f5257','#14b8a6'],'Medicina general','Atención cercana y a tiempo',[['Consulta general',''],['Certificados médicos',''],['Control de presión y glucosa','']],'Lunes a viernes 8:00 a 17:00'],
+  ['Panadería','ejecutiva',['#3b2416','#e3a857'],'Pan artesanal y pasteles por encargo','Recién horneado todos los días',[['Pan de yuca','Caliente desde las 6:00'],['Tortas por encargo','Pide con 2 días'],['Bocaditos para eventos','']],'Todos los días 6:00 a 20:00'],
+  ['Restaurante','portada',['#7a1f3d','#f2a541'],'Comida casera y a domicilio','Sabor de casa, listo en minutos',[['Almuerzo del día','Sopa, segundo y jugo'],['Platos a la carta',''],['Pedidos a domicilio','']],'Lunes a sábado 11:00 a 16:00'],
+  ['Salón de belleza','vibrante',['#7a1f3d','#f4b6c2'],'Cortes, color y uñas','Sal sintiéndote increíble',[['Corte y peinado',''],['Tinte y mechas',''],['Manicure y pedicure','']],'Martes a domingo 9:00 a 19:00'],
+  ['Abogado','elegante',['#111111','#c9a45c'],'Abogado · Derecho civil y laboral','Asesoría clara para decisiones seguras',[['Consulta legal',''],['Contratos',''],['Trámites laborales','']],'Lunes a viernes 9:00 a 17:00'],
+  ['Gimnasio','vibrante',['#14532d','#facc15'],'Gimnasio y entrenamiento personal','Tu mejor versión empieza hoy',[['Mensualidad',''],['Entrenador personal',''],['Clases grupales','']],'Lunes a sábado 5:00 a 22:00'],
+  ['Tienda de ropa','portada',['#111111','#e4002b'],'Moda para toda la familia','Lo nuevo de la temporada, a tu medida',[['Ropa de mujer',''],['Ropa de hombre',''],['Envíos a todo el país','']],'Lunes a domingo 10:00 a 20:00'],
+  ['Mecánico','ejecutiva',['#1e3a5f','#ff7a59'],'Mecánica automotriz','Tu carro en buenas manos',[['Cambio de aceite',''],['Frenos y suspensión',''],['Diagnóstico por escáner','']],'Lunes a sábado 8:00 a 18:00'],
+  ['Fotógrafo','minimal',['#111111','#111111'],'Fotografía de eventos y retratos','Momentos que se quedan para siempre',[['Bodas y quinceañeras',''],['Sesiones de retrato',''],['Fotos de producto','']],'Con cita previa']
+];
 const EJ = { nombre:'Tu negocio aquí', rubro:'Lo que haces, en una línea', frase:'', whatsapp:'0991234567' };
 const VACIO = { diseno:'ejecutiva', nombre:'', rubro:'', frase:'', logo:'', portada:'', colorPrincipal:'#0f4c81', colorAcento:'#14b8a6',
-  whatsapp:'', instagram:'', tiktok:'', facebook:'', correo:'', web:'', direccion:'', horario:'', servicios:[['','']] };
+  whatsapp:'', instagram:'', tiktok:'', facebook:'', correo:'', web:'', direccion:'', horario:'', servicios:[['','']],
+  fuente:'', botones:'', estiloBoton:'', fondo:'', fondoColor:'#f1f3f8', fondoFoto:'', redesIconos:'' };
 let D;
 try { D = Object.assign({}, VACIO, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { D = Object.assign({}, VACIO); }
 const q = new URLSearchParams(location.search);
@@ -220,7 +262,8 @@ function datosTarjeta() {
   const s = (D.servicios || []).filter(x => x[0] && x[0].trim());
   return Object.assign({}, D, {
     nombre: D.nombre || EJ.nombre, rubro: D.rubro || EJ.rubro, whatsapp: D.whatsapp || EJ.whatsapp,
-    iniciales: '', mensaje: 'Hola, vi tu tarjeta digital', servicios: s, galeria: [], firma: 'Hecha por IASYN'
+    iniciales: '', mensaje: 'Hola, vi tu tarjeta digital', servicios: s, galeria: [], firma: 'Hecha por IASYN',
+    redesIconos: D.redesIconos === 'si'
   });
 }
 let tm, ultimo = '';
@@ -242,6 +285,10 @@ function pintar() {
   $('pLogo').hidden = $('xLogo').hidden = !D.logo; if (D.logo) $('pLogo').src = D.logo;
   $('pPort').hidden = $('xPort').hidden = !D.portada; if (D.portada) $('pPort').src = D.portada;
   $('boxPort').hidden = D.diseno !== 'portada';
+  document.querySelectorAll('.chips[data-g]').forEach(c => { const g = c.dataset.g; c.innerHTML = OPS[g].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${(D[g] || '') === k}">${t}</button>`).join(''); });
+  $('rub').innerHTML = RUB.map((x, i) => `<button type="button" data-i="${i}">${x[0]}</button>`).join('');
+  $('boxFc').hidden = D.fondo !== 'color'; $('boxFf').hidden = D.fondo !== 'foto';
+  $('pFondo').hidden = !D.fondoFoto; if (D.fondoFoto) $('pFondo').src = D.fondoFoto;
   pintarServ();
 }
 function pintarServ() {
@@ -259,6 +306,16 @@ fm.addEventListener('input', e => {
 });
 fm.addEventListener('submit', e => e.preventDefault());
 $('dis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; D.diseno = b.dataset.k; pintar(); render(); });
+document.querySelectorAll('.chips[data-g]').forEach(c => c.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; D[c.dataset.g] = b.dataset.k; pintar(); render();
+}));
+$('rub').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const [t, dis, col, rubro, frase, serv, hor] = RUB[+b.dataset.i];
+  Object.assign(D, { diseno: dis, colorPrincipal: col[0], colorAcento: col[1], rubro, frase, servicios: serv.map(x => x.slice()), horario: hor });
+  if (!D.nombre) D.nombre = '';
+  pintar(); render(); say('Ejemplo de ' + t + ' listo');
+});
 $('pal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [D.colorPrincipal, D.colorAcento] = PAL[+b.dataset.i]; pintar(); render(); });
 $('sv').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -287,6 +344,7 @@ function imagen(input, W, H, campo) {
 }
 imagen($('fLogo'), 256, 256, 'logo');
 imagen($('fPort'), 900, 450, 'portada');
+imagen($('fFondo'), 720, 1280, 'fondoFoto');
 $('xLogo').addEventListener('click', () => { D.logo = ''; $('fLogo').value = ''; pintar(); render(); });
 $('xPort').addEventListener('click', () => { D.portada = ''; $('fPort').value = ''; pintar(); render(); });
 
@@ -309,6 +367,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('full').
 $('reset').addEventListener('click', () => { D = Object.assign({}, VACIO, { servicios: [['', '']] }); $('fLogo').value = $('fPort').value = ''; pintar(); render(); });
 
 function waNum(s) { let n = String(s).replace(/\D/g, ''); if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1); return n; }
+function estilo() {
+  return Object.keys(OPS).map(g => { const o = OPS[g].find(x => x[0] === (D[g] || '')); return D[g] ? o[1] : ''; }).filter(Boolean).join(', ');
+}
+function codigo() {
+  const o = {}; Object.keys(VACIO).forEach(k => { if (!['logo', 'portada', 'fondoFoto'].includes(k) && D[k] && D[k] !== VACIO[k]) o[k] = D[k]; });
+  o.diseno = D.diseno; o.colorPrincipal = D.colorPrincipal; o.colorAcento = D.colorAcento;
+  o.servicios = (D.servicios || []).filter(x => x[0] && x[0].trim());
+  return 'IASYN1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+}
 function pintarPlanes() {
   $('plans').innerHTML = CONFIG.planes.map(([k, t, p, d, tag]) => `<button type="button" class="plan" data-k="${k}" aria-pressed="${plan === k}">${tag ? `<span class="tag">${tag}</span>` : ''}<b>${t}</b><span class="pr">${p}</span><small>${d}</small></button>`).join('');
   const pl = CONFIG.planes.find(x => x[0] === plan);
@@ -317,11 +384,13 @@ function pintarPlanes() {
   const L = [
     `Hola IASYN, quiero la tarjeta digital *${pl[1]} (${pl[2]})*.`, ' ',
     `Diseño: ${dis[1]}`, `Colores: ${D.colorPrincipal} / ${D.colorAcento}`,
+    estilo() && `Estilo: ${estilo()}`,
     `Nombre: ${D.nombre || '-'}`, `Rubro: ${D.rubro || '-'}`, D.frase && `Frase: ${D.frase}`,
     `WhatsApp: ${D.whatsapp || '-'}`, D.instagram && `Instagram: @${D.instagram.replace(/^@/, '')}`, D.tiktok && `TikTok: @${D.tiktok.replace(/^@/, '')}`,
     D.facebook && `Facebook: ${D.facebook}`, D.correo && `Correo: ${D.correo}`, D.web && `Web: ${D.web}`,
     D.direccion && `Dirección: ${D.direccion}`, D.horario && `Horario: ${D.horario}`, S && `Servicios:\n${S}`,
-    (D.logo || D.portada) && ' ', (D.logo || D.portada) && 'Te envío mi logo/fotos aquí en el chat.'
+    (D.logo || D.portada || D.fondoFoto) && ' ', (D.logo || D.portada || D.fondoFoto) && 'Te envío mi logo/fotos aquí en el chat.',
+    ' ', 'Código de diseño (para IASYN):', codigo()
   ].filter(x => typeof x === 'string' && x !== '').map(x => x === ' ' ? '' : x).join('\n');
   $('aWa').href = `https://wa.me/${waNum(CONFIG.whatsapp)}?text=${encodeURIComponent(L.replace(/\n{3,}/g, '\n\n'))}`;
   $('aPay').href = CONFIG.comprar + plan;

@@ -51,6 +51,7 @@ legend{font:800 17px "Red Hat Display",sans-serif;padding:0 6px}
 @media(max-width:520px){.f{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:4px;font-size:14px;font-weight:600}
 label small{font-weight:400;color:var(--soft)}
+select{font:16px "Red Hat Text",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
 input,textarea{font:16px "Red Hat Text",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
 textarea{min-height:120px;resize:vertical}
 .pal{display:flex;flex-wrap:wrap;gap:8px}
@@ -70,6 +71,10 @@ textarea{min-height:120px;resize:vertical}
 </style>
 <main class="grid" id="grid" data-v="D">
 <form class="fm" id="fm" autocomplete="off">
+  <fieldset><legend>Código del cliente</legend>
+    <label>Pega aquí el «Código de diseño» que llegó por WhatsApp <small>empieza con IASYN1:</small><textarea id="codigo" style="min-height:70px" placeholder="IASYN1:..."></textarea></label>
+    <button type="button" class="ghost" id="cargar" style="margin-top:10px">Cargar diseño del cliente</button>
+  </fieldset>
   <fieldset><legend>Cliente</legend><div class="f">
     <label>Nombre o negocio<input name="nombre"></label>
     <label>Iniciales <small>si no hay logo</small><input name="sigla" maxlength="3"></label>
@@ -89,6 +94,15 @@ textarea{min-height:120px;resize:vertical}
     <div class="dis" id="dis"></div>
     <p class="hint"><a href="../disenos/" target="_blank" rel="noopener">Ver los 5 diseños →</a></p>
   </fieldset>
+
+  <fieldset><legend>Estilo</legend><div class="f">
+    <label>Letra<select name="fuente"><option value="">Normal</option><option value="moderna">Moderna</option><option value="elegante">Elegante</option><option value="redonda">Redondeada</option><option value="fuerte">Fuerte</option><option value="clasica">Clásica</option></select></label>
+    <label>Forma de botones<select name="botones"><option value="">Normal</option><option value="redondo">Redondos</option><option value="cuadrado">Cuadrados</option><option value="pildora">Píldora</option></select></label>
+    <label>Estilo de botones<select name="estiloBoton"><option value="">Normal</option><option value="relleno">Relleno</option><option value="borde">Solo borde</option><option value="sombra">Con sombra</option></select></label>
+    <label>Fondo<select name="fondo"><option value="">Normal</option><option value="color">Color</option><option value="degradado">Degradado</option><option value="foto">Foto (fondo.jpg en la carpeta)</option></select></label>
+    <label>Color de fondo<input type="color" name="fondoColor"></label>
+    <label>Redes<select name="redesIconos"><option value="">Botones grandes</option><option value="si">Íconos en fila</option></select></label>
+  </div></fieldset>
 
   <fieldset><legend>Colores</legend>
     <div class="pal" id="pal"></div>
@@ -169,7 +183,7 @@ const $ = id => document.getElementById(id);
 const fm = $('fm');
 const KEY = 'iasyn-tarjeta-1';
 const MUESTRA = {
-  diseno:'ejecutiva', portada:'', horario:'Lunes a viernes 9:00 a 18:00\nSábados 9:00 a 13:00',
+  diseno:'ejecutiva', portada:'', fondoColor:'#f1f3f8', horario:'Lunes a viernes 9:00 a 18:00\nSábados 9:00 a 13:00',
   nombre:'Estudio Dental Sonrisa', sigla:'SD', cargo:'Odontología general y estética',
   lema:'Atención con calma, sin dolor y con precios claros.',
   c1:'#0f4c81', c2:'#14b8a6', logo:'',
@@ -179,7 +193,7 @@ const MUESTRA = {
   firma:'Hecha por IASYN'
 };
 const VACIA = Object.fromEntries(Object.keys(MUESTRA).map(k => [k, '']));
-Object.assign(VACIA, { c1:'#0b1f4b', c2:'#e0115f', firma:'Hecha por IASYN', diseno:'ejecutiva' });
+Object.assign(VACIA, { c1:'#0b1f4b', c2:'#e0115f', firma:'Hecha por IASYN', diseno:'ejecutiva', fondoColor:'#f1f3f8' });
 const DIS = [['ejecutiva','Ejecutiva'],['elegante','Elegante'],['minimal','Minimal'],['portada','Portada'],['vibrante','Vibrante']];
 const BASE = 'https://andagoya2025-design.github.io/tarjetas/';
 const PAL = [['#0b1f4b','#e0115f'],['#0f4c81','#14b8a6'],['#0f5257','#f2a541'],['#7a1f3d','#f4b6c2'],['#3b2416','#e3a857'],['#111111','#e4002b'],['#14532d','#facc15'],['#1e3a5f','#ff7a59']];
@@ -212,7 +226,9 @@ function tarjeta(d) {
     logo: d.logo || '', portada: d.portada || '', colorPrincipal: d.c1, colorAcento: d.c2,
     whatsapp: d.whatsapp || '', mensaje: d.saludo || '', correo: d.correo || '', instagram: d.instagram || '', tiktok: d.tiktok || '',
     facebook: d.facebook || '', web: d.web || '', direccion: d.ubicacion || '', horario: d.horario || '',
-    servicios, galeria: [], firma: d.firma || ''
+    servicios, galeria: [], firma: d.firma || '',
+    fuente: d.fuente || '', botones: d.botones || '', estiloBoton: d.estiloBoton || '', fondo: d.fondo || '',
+    fondoColor: d.fondoColor || '', fondoFoto: d.fondo === 'foto' ? 'fondo.jpg' : '', redesIconos: d.redesIconos === 'si'
   };
   const json = JSON.stringify(DATOS, null, 2).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
@@ -278,6 +294,18 @@ fm.elements.logoFile.addEventListener('change', e => {
   };
   img.onerror = () => say('No se pudo leer esa imagen.');
   img.src = URL.createObjectURL(f);
+});
+$('cargar').addEventListener('click', () => {
+  try {
+    const t = $('codigo').value.trim().replace(/^.*?IASYN1:/s, '').replace(/\s/g, '');
+    const o = JSON.parse(decodeURIComponent(escape(atob(t))));
+    const m = { rubro: 'cargo', frase: 'lema', colorPrincipal: 'c1', colorAcento: 'c2', direccion: 'ubicacion' };
+    D = Object.assign({}, VACIA);
+    Object.keys(o).forEach(k => { if (k === 'servicios') return; D[m[k] || k] = o[k]; });
+    D.servicios = (o.servicios || []).map(x => x[0] + (x[1] ? ' | ' + x[1] : '')).join('\n');
+    D.saludo = 'Hola, vi su tarjeta y quiero información';
+    pintarForm(); render(); say('Diseño del cliente cargado. Agrega su logo si lo envió.');
+  } catch (e) { say('Ese código no es válido. Copia desde IASYN1: hasta el final.'); }
 });
 $('dis').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
