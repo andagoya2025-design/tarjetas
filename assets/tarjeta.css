@@ -21,6 +21,7 @@ h2{font-weight:700;font-size:20px;margin-bottom:10px}
 .b:active{transform:scale(.98)}
 .b svg{width:22px;height:22px;flex:none;color:var(--c1)}
 .b small{display:block;font-weight:400;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.a .b:not(.main):last-child:nth-child(even){grid-column:1/-1}
 .b.main{grid-column:1/-1;background:var(--c2);border-color:var(--c2);color:var(--on);justify-content:center;font-size:17px}
 .b.main svg,.b.main small{color:var(--on)}
 .x{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px;margin-top:14px}

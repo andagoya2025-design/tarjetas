@@ -136,8 +136,22 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 <aside class="pv" aria-label="Tu tarjeta en vivo">
   <div class="phone"><iframe id="frame" title="Tu tarjeta en vivo"></iframe></div>
   <p class="tip">Así la verán tus clientes. Toca los botones: funcionan de verdad.</p>
+  <button class="vfull" id="vFull" type="button">⤢ Ver en pantalla completa</button>
 </aside>
 </main>
+
+<style>
+.full{position:fixed;inset:0;z-index:20;background:#fff;display:none}
+.full.on{display:block;animation:sube .25s ease-out}
+@keyframes sube{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.full iframe{display:block;width:100%;height:100%;border:0}
+.fbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:21;display:flex;gap:8px;background:rgba(11,31,75,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;border-radius:18px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.fbar button{min-height:46px;padding:0 16px;border:0;border-radius:13px;font-weight:700;white-space:nowrap}
+.fbar .e{background:rgba(255,255,255,.14);color:#fff}.fbar .k{background:var(--acc);color:#fff}
+.vfull{display:block;margin:12px auto 0;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700}
+</style>
+<div class="full" id="full" role="dialog" aria-label="Tu tarjeta en pantalla completa"><iframe id="frameFull" title="Tu tarjeta en pantalla completa"></iframe></div>
+<div class="fbar" id="fbar" hidden><button class="e" id="fEdit" type="button">✎ Seguir editando</button><button class="k" id="fBuy" type="button">¡La quiero!</button></div>
 
 <style>
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#fff;border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;align-items:center}
@@ -209,12 +223,14 @@ function datosTarjeta() {
     iniciales: '', mensaje: 'Hola, vi tu tarjeta digital', servicios: s, galeria: [], firma: 'Hecha por IASYN'
   });
 }
-let tm;
+let tm, ultimo = '';
 function render() {
   clearTimeout(tm);
   tm = setTimeout(() => {
     const json = JSON.stringify(datosTarjeta()).replace(/</g, '\\u003c');
-    $('frame').srcdoc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.DATOS=${json};<\/script><link rel="stylesheet" href="../assets/tarjeta.css"></head><body><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script><script src="../assets/tarjeta.js"><\/script></body></html>`;
+    const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.DATOS=${json};<\/script><link rel="stylesheet" href="../assets/tarjeta.css"><style>.tc{padding-bottom:100px}</style></head><body><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script><script src="../assets/tarjeta.js"><\/script></body></html>`;
+    $('frame').srcdoc = doc; ultimo = doc;
+    if ($('full').classList.contains('on')) $('frameFull').srcdoc = doc;
     try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {}
   }, 180);
 }
@@ -276,7 +292,20 @@ $('xPort').addEventListener('click', () => { D.portada = ''; $('fPort').value = 
 
 const vista = v => { $('grid').dataset.v = v; $('tE').setAttribute('aria-pressed', v === 'E'); $('tV').setAttribute('aria-pressed', v === 'V'); window.scrollTo({ top: 0 }); };
 $('tE').addEventListener('click', () => vista('E'));
-$('tV').addEventListener('click', () => vista('V'));
+function abrirFull() {
+  clearTimeout(tm); render(); setTimeout(() => { $('frameFull').srcdoc = ultimo; }, 200);
+  $('full').classList.add('on'); $('fbar').hidden = false; document.body.style.overflow = 'hidden';
+  $('tV').setAttribute('aria-pressed', 'true'); $('tE').setAttribute('aria-pressed', 'false');
+}
+function cerrarFull() {
+  $('full').classList.remove('on'); $('fbar').hidden = true; document.body.style.overflow = '';
+  vista('E');
+}
+$('tV').addEventListener('click', abrirFull);
+$('vFull').addEventListener('click', abrirFull);
+$('fEdit').addEventListener('click', cerrarFull);
+$('fBuy').addEventListener('click', () => { cerrarFull(); $('buy').click(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('full').classList.contains('on')) cerrarFull(); });
 $('reset').addEventListener('click', () => { D = Object.assign({}, VACIO, { servicios: [['', '']] }); $('fLogo').value = $('fPort').value = ''; pintar(); render(); });
 
 function waNum(s) { let n = String(s).replace(/\D/g, ''); if (n.startsWith('0') && n.length === 10) n = '593' + n.slice(1); return n; }
