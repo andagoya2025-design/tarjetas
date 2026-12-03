@@ -26,7 +26,7 @@ header p{color:#c9d3ec;max-width:600px}
 <body>
 <header>
   <h1>Elige el diseño de <b>tu tarjeta</b></h1>
-  <p>Los cinco usan tus mismos datos: nombre, logo, WhatsApp, redes y servicios. Desliza para ver todos.</p>
+  <p>Los cinco usan tus mismos datos: nombre, logo, WhatsApp, redes y servicios. Desliza, elige uno y personalízalo gratis.</p>
 </header>
 <div class="row" id="row"></div>
 <div class="nav"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
@@ -40,7 +40,7 @@ const D = [
   ['vibrante','Vibrante','Degradado en movimiento. Emprendedores y gimnasios.']
 ];
 const row = document.getElementById('row');
-row.innerHTML = D.map(([k,t,p]) => `<div class="it"><div class="ph"><iframe loading="lazy" title="${t}" src="../plantilla/?d=${k}"></iframe></div><h2>${t}</h2><p>${p}</p><a href="../plantilla/?d=${k}" target="_blank" rel="noopener">Ver en pantalla completa →</a></div>`).join('');
+row.innerHTML = D.map(([k,t,p]) => `<div class="it"><div class="ph"><iframe loading="lazy" title="${t}" src="../plantilla/?d=${k}"></iframe></div><h2>${t}</h2><p>${p}</p><a href="../crear/?d=${k}">Personalizar este diseño →</a></div>`).join('');
 const mv = s => row.scrollBy({ left: s * 378, behavior: 'smooth' });
 document.getElementById('prev').addEventListener('click', () => mv(-1));
 document.getElementById('next').addEventListener('click', () => mv(1));
